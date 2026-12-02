@@ -157,6 +157,7 @@ svg{display:block}
 .ico.pho{background:linear-gradient(#ffe0a8,#ff9fb4)}
 .gridp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .gp{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#dfe4ec;display:block;width:100%}.gp img{width:100%;height:100%;object-fit:cover;display:block}
+.albs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.alb{text-align:left;display:block;width:100%}.alb .cv{aspect-ratio:1;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#c9d9ed,#f3dfe4);box-shadow:0 2px 8px rgba(40,55,85,.12)}.alb .cv img{width:100%;height:100%;object-fit:cover;display:block}.alb b{display:block;font-size:15px;margin:8px 4px 0}.alb small{display:block;font-size:12px;color:#6b7587;margin:1px 4px 0}
 .viewer{position:absolute;inset:0;z-index:36;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s .3s}
 .viewer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease,visibility 0s}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -292,8 +293,8 @@ svg{display:block}
 
  <!-- GALLERY -->
  <section class="app-screen" id="gallery">
-  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>사진</h2><div class="sub" id="gCount">사진 0장</div></div></div>
-  <div class="body"><div class="gridp" id="gGrid"></div><div class="empty" id="gEmpty" style="display:none">아직 사진이 없어요</div></div>
+  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2 id="gTitle">사진</h2><div class="sub" id="gCount">앨범 0개</div></div></div>
+  <div class="body"><div class="albs" id="gAlbs"></div><div class="gridp" id="gGrid" style="display:none"></div><div class="empty" id="gEmpty" style="display:none">아직 사진이 없어요</div></div>
  </section>
  <div class="viewer" id="viewer">
   <button class="vx" onclick="closeViewer()" aria-label="닫기">✕</button>
@@ -344,8 +345,8 @@ const seen={msg:false,p0:false,p1:false};
 function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});let all=n===3,f=$('td-fin');f.classList.toggle('done',all);f.setAttribute('aria-checked',all?'true':'false');$('ntCnt').textContent=(n+(all?1:0))+'/4';checkAllDone()}
 function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='messages'){seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
-function goHome(){if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
-function goBack(){if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
+function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
+function goBack(){if(current==='gallery'&&gAlbum!==null){gAlbum=null;renderGallery();return}if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
 function homeBar(){if(locked){unlock();return}if(current!=='home')goHome()}
 function islandTap(){if(!locked)openScreen('music')}
 (function(){let sy=null,lk=$('lock');lk.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});lk.addEventListener('touchend',e=>{if(sy!==null&&sy-e.changedTouches[0].clientY>50)unlock();sy=null})})();
@@ -445,22 +446,33 @@ function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];un
   if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
   if(unkDelivered<UNK.length)setTimeout(nextUnk,1800)},Math.min(1600,600+m.length*45))}
 
-/* gallery : 깃허브에 올린 내 사진 연결
-   방법 1) GH 에 깃허브 아이디(owner)와 저장소 이름(repo)을 적으면 path 폴더 안의 사진이 자동으로 나와요.
-   방법 2) PHOTOS 에 파일 경로나 주소를 직접 적어도 돼요. 예) ['photos/1.jpg'] */
-const GH={owner:'',repo:'',path:'photos',branch:'main'};
-const PHOTOS=['photos/wmdaudtkwl.png','photos/IMG_20261123_161629_353.jpg','photos/IMG_20260212_175108_148.jpg','photos/20261009_145639.jpg','photos/20260930_115623.jpg'];
-let gList=[],gIdx=0,viewerOpen=false;
-function renderGallery(){let g=$('gGrid');g.innerHTML='';gList.forEach(function(src,i){let b=document.createElement('button');b.className='gp';b.setAttribute('aria-label','사진 '+(i+1)+' 크게 보기');let im=document.createElement('img');im.loading='lazy';im.alt='';im.src=src;im.onerror=function(){b.style.display='none'};b.appendChild(im);b.onclick=function(){openViewer(i)};g.appendChild(b)});$('gCount').textContent='사진 '+gList.length+'장';$('gEmpty').style.display=gList.length?'none':'block'}
-function loadGallery(){let list=PHOTOS.slice();
- if(GH.owner&&GH.repo){fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path+'?ref='+GH.branch).then(function(r){return r.ok?r.json():[]}).then(function(a){let g=a.filter(function(f){return f.type==='file'&&/\.(jpe?g|png|gif|webp)$/i.test(f.name)}).sort(function(x,y){return x.name.localeCompare(y.name,undefined,{numeric:true})}).map(function(f){return f.download_url});gList=g.concat(list);renderGallery()}).catch(function(){gList=list;renderGallery()})}
- else{gList=list;renderGallery()}}
+/* gallery : 앨범(폴더)별로 사진 보기 — 앨범 순서는 가나다 순
+   사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
+const ALBUMS=[
+ {n:'동물',d:'photos/animal/',f:['20180112_152049.jpg','20180922_110017_mh1589037294290.jpg','20190328_015720.jpg']},
+ {n:'음식',d:'photos/food/',f:['20261009_145639.jpg','20240404_132735.jpg','20241221_171326.jpg','20250715_202122.jpg','20251022_134706.jpg']},
+ {n:'풍경',d:'photos/scenery/',f:['SNOW_20220405_032254_342.jpg','SNOW_20210929_015121_088.jpg','SNOW_20210929_020042_917.jpg','20240601_173724_601.jpg','20200925_160021_065.jpg','uri_mh1591093574311.jpg']}
+];
+let gList=[],gIdx=0,viewerOpen=false,gAlbum=null;
+function renderGallery(){
+ let A=$('gAlbs'),g=$('gGrid');A.innerHTML='';g.innerHTML='';
+ if(gAlbum===null){
+  A.style.display='grid';g.style.display='none';$('gTitle').textContent='사진';$('gCount').textContent='앨범 '+ALBUMS.length+'개';$('gEmpty').style.display=ALBUMS.length?'none':'block';
+  ALBUMS.forEach(function(al,k){let b=document.createElement('button');b.className='alb';b.setAttribute('aria-label',al.n+' 앨범 열기');
+   let cv=document.createElement('div');cv.className='cv';if(al.f.length){let im=document.createElement('img');im.loading='lazy';im.alt='';im.src=al.d+al.f[0];im.onerror=function(){im.style.display='none'};cv.appendChild(im)}
+   let t=document.createElement('b');t.textContent=al.n;let s=document.createElement('small');s.textContent='사진 '+al.f.length+'장';
+   b.appendChild(cv);b.appendChild(t);b.appendChild(s);b.onclick=function(){gAlbum=k;renderGallery();let bd=A.parentNode;bd.scrollTop=0};A.appendChild(b)});
+ }else{
+  let al=ALBUMS[gAlbum];gList=al.f.map(function(f){return al.d+f});
+  A.style.display='none';g.style.display='grid';$('gTitle').textContent=al.n;$('gCount').textContent='사진 '+gList.length+'장';$('gEmpty').style.display=gList.length?'none':'block';
+  gList.forEach(function(src,i){let b=document.createElement('button');b.className='gp';b.setAttribute('aria-label','사진 '+(i+1)+' 크게 보기');let im=document.createElement('img');im.loading='lazy';im.alt='';im.src=src;im.onerror=function(){b.style.display='none'};b.appendChild(im);b.onclick=function(){openViewer(i)};g.appendChild(b)});
+ }}
 function showViewer(){$('vImg').src=gList[gIdx];$('vCnt').textContent=(gIdx+1)+' / '+gList.length}
 function openViewer(i){gIdx=i;showViewer();viewerOpen=true;$('viewer').classList.add('open');setUI()}
 function closeViewer(){viewerOpen=false;$('viewer').classList.remove('open');setUI()}
 function stepViewer(d){if(!gList.length)return;gIdx=(gIdx+d+gList.length)%gList.length;showViewer()}
 (function(){let x=null,v=$('viewer');v.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',function(e){if(x!==null){let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)stepViewer(dx<0?1:-1)}x=null})})();
-loadGallery();
+renderGallery();
 
 /* music */
 const tracks=[{t:'GiiiRIP',a:'BIGBANG',e:'👑',d:165,u:'https://youtu.be/4EFxXjiWDOM'},{t:'Wonderful',a:'BIGBANG',e:'🐯',d:210,u:'https://youtu.be/0AeO9WUWbcA'},{t:'Ruin My Life',a:'BOYNEXTDOOR',e:'🐱',d:185,u:'https://youtu.be/vdK2_lGFtog'},{t:'CRUMBS',a:'IVE',e:'🐰',d:201,u:'https://youtu.be/Q9DcCRjkf1Y'},{t:'FIRESTARTER',a:'K/DA',e:'🔥',d:187,u:'https://youtu.be/Mmw-PpWhKFg'}];
