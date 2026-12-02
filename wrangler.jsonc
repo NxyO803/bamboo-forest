@@ -1,0 +1,13 @@
+{
+  "name": "bamboo-forest",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "VISITORS", "id": "f60274658c7f40e6a0af08d587dd6914" }
+  ]
+}
