@@ -80,7 +80,7 @@ svg{display:block}
 .todo li.done .cb{background:#e0a93a;border-color:#e0a93a}.todo li.done .cb:after{transform:rotate(45deg) scale(1)}
 .todo li span{background:linear-gradient(#a59c86,#a59c86) no-repeat 0 58%/0 1.5px;transition:background-size .5s ease,color .4s}
 .todo li.done span{background-size:100% 1.5px;color:#a59c86}
-.dock{position:absolute;bottom:22px;left:13px;right:13px;height:94px;border-radius:36px;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);display:flex;align-items:center;justify-content:center;gap:30px}
+.dock{position:absolute;bottom:22px;left:13px;right:13px;height:94px;border-radius:36px;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);display:flex;align-items:center;justify-content:center;gap:22px}
 
 /* ---------- app screens ---------- */
 .app-screen{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;padding-top:56px;background:linear-gradient(180deg,#f4f6fa,#e8ecf4);border-radius:56px;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.93);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
@@ -136,7 +136,7 @@ svg{display:block}
 .art:before,.art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}.art:before{width:170px;height:170px;left:-45px;top:-40px}.art:after{width:120px;height:120px;right:-24px;bottom:-28px}
 .character{font-size:96px;z-index:1;filter:drop-shadow(0 7px 5px rgba(100,116,139,.2))}
 .music-body h1{font-size:23px;margin:0}.music-body .artist{font-size:15px;color:#5f6b7d;margin:5px 0 20px}
-.progress{height:4px;background:#d6dde8;border-radius:8px;overflow:hidden;margin:0 6px 7px}.progress span{display:block;transition:width 1s linear;width:0;height:100%;background:#7089ad}
+.seek{padding:10px 6px 9px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.progress{height:4px;background:#d6dde8;border-radius:8px}.progress span{display:block;position:relative;transition:width 1s linear;width:0;height:100%;background:#7089ad;border-radius:8px}.progress span:after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#5f7ba3;box-shadow:0 1px 3px rgba(40,55,85,.3)}.seek.drag .progress span{transition:none}
 .times{display:flex;justify-content:space-between;color:#667085;font-size:11px;margin:0 6px}
 .controls{display:flex;align-items:center;justify-content:center;gap:34px;margin:16px 0 8px}
 .controls .sk{width:44px;height:44px;display:grid;place-items:center;color:var(--navy)}
@@ -146,6 +146,23 @@ svg{display:block}
 .queue{text-align:left;margin-top:14px}.queue h3{font-size:14px;margin:0 0 6px}
 .track{display:flex;align-items:center;padding:10px 0;border-top:1px solid #e3e8f0;gap:10px;cursor:pointer}.track .miniart{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#c9d9ed,#f3dfe4);display:grid;place-items:center}.track b{font-size:14px}.track small{display:block;color:#6b7587;font-size:12px;margin-top:2px}.track button{margin-left:auto;color:#6b7587;font-size:20px;padding:4px 8px}.track.cur b{color:#4776ae}
 
+.dock button{position:relative}
+.badge{position:absolute;top:-5px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3b30;color:#fff;font-size:13px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.mrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f4;cursor:pointer}.mrow:last-child{border-bottom:0}
+.avatar.sm{width:46px;height:46px;margin:0;flex:none}.avatar.g{background:linear-gradient(#c9cfdb,#aab2c2)}
+.mrow .mt{flex:1;min-width:0}.mrow b{display:block;font-size:15.5px}.mrow .mt span{display:block;font-size:13.5px;color:#7a8497;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;min-height:18px}
+.udot{display:none;width:10px;height:10px;border-radius:50%;background:#3f78c4;flex:none}
+.cm{padding:12px 0 8px;border-bottom:1px solid #edf0f4}.cmn{font-size:12px;color:#6f7a8c}.cmt{font-size:14px;padding:6px 0 3px}
+.rtog{font-size:12.5px;color:var(--blue);font-weight:700;padding:4px 0 6px}.reps{display:none;margin:2px 0 4px 8px;padding-left:12px;border-left:2px solid #e3e8f0}.reps.open{display:block}.rp{padding:8px 0 3px}.rp+.rp{border-top:1px solid #f1f3f7}
+.ico.pho{background:linear-gradient(#ffe0a8,#ff9fb4)}
+.gridp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gp{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#dfe4ec;display:block;width:100%}.gp img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer{position:absolute;inset:0;z-index:36;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s .3s}
+.viewer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease,visibility 0s}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.vx{position:absolute;top:64px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-size:18px;z-index:2}
+.vnav{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;z-index:2}.vnav svg{width:10px;height:16px}.vnav.p{left:10px}.vnav.n{right:10px}.vnav.n svg{transform:scaleX(-1)}
+.vcnt{position:absolute;bottom:52px;left:0;right:0;text-align:center;color:#fff;font-size:13px;opacity:.85}
 @media(prefers-reduced-motion:reduce){.lock,.home,.wallpaper,.shade{transition-duration:.3s!important;transition-delay:0s!important}.eq i{animation:none;height:8px}}
 </style>
 </head>
@@ -159,6 +176,7 @@ svg{display:block}
  <symbol id="g-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.200" height="14" rx="1.300" fill="currentColor"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.300" fill="currentColor"/></symbol>
  <symbol id="g-prev" viewBox="0 0 24 24"><path d="M11.500 6.800v10.400L3.800 12zM20.500 6.800v10.400L12.800 12z" fill="currentColor" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></symbol>
  <symbol id="g-next" viewBox="0 0 24 24"><path d="M12.500 6.800v10.400L20.200 12zM3.500 6.800v10.400L11.200 12z" fill="currentColor" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></symbol>
+ <symbol id="g-photo" viewBox="0 0 60 60"><clipPath id="pc"><rect x="12" y="12" width="36" height="36" rx="7"/></clipPath><rect x="12" y="12" width="36" height="36" rx="7" fill="#fff"/><g clip-path="url(#pc)"><circle cx="23" cy="23" r="4" fill="#f5a73c"/><path d="M10 43l11-11 7 6 5-4 17 13v8H10z" fill="#6fbf93"/></g></symbol>
  <symbol id="g-chev" viewBox="0 0 11 18"><path d="M9.500 1.500 2 9l7.500 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -206,19 +224,21 @@ svg{display:block}
     <button class="wplay" id="wPlay" aria-label="재생/일시정지" onclick="event.stopPropagation();togglePlay()"></button>
    </div>
    <div class="wd nt">
-    <div class="nhead"><b>메모</b><span id="ntCnt">0/3</span></div>
+    <div class="nhead"><b>메모</b><span id="ntCnt">0/4</span></div>
     <div class="ntitle">오늘 할 일</div>
     <ul class="todo">
      <li id="td-msg" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>채이 메시지 확인</span></li>
      <li id="td-p0" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>대나무숲 내 얘기 올라왔나 보기</span></li>
      <li id="td-p1" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>본관 계단 목격담 보기</span></li>
+     <li id="td-fin" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>설채이 가만 안 둬 (매점 쏘게 하기)</span></li>
     </ul>
    </div>
   </div>
   <div class="dock">
-   <button onclick="openScreen('messages')" aria-label="메시지"><span class="ico msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span></button>
+   <button onclick="openScreen('messages')" aria-label="메시지"><span class="ico msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span><span class="badge" id="badge"></span></button>
    <button onclick="openScreen('music')" aria-label="MUSIC"><span class="ico mus"><svg viewBox="0 0 60 60"><use href="#g-mus"/></svg></span></button>
    <button onclick="openScreen('board')" aria-label="대나무숲"><span class="ico bam"><svg viewBox="0 0 60 60"><use href="#g-bam"/></svg></span></button>
+   <button onclick="openScreen('gallery')" aria-label="사진"><span class="ico pho"><svg viewBox="0 0 60 60"><use href="#g-photo"/></svg></span></button>
   </div>
  </section>
 
@@ -233,21 +253,27 @@ svg{display:block}
   <div class="mfoot"><div class="plus">+</div><div class="inp">메시지</div></div>
  </section>
 
+ <!-- MESSAGE LIST / UNKNOWN -->
+ <section class="app-screen" id="msglist">
+  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>메시지</h2></div></div>
+  <div class="body"><div class="panel" style="padding:4px 16px">
+   <div class="mrow" onclick="openScreen('messages',true)"><div class="avatar sm">설</div><div class="mt"><b>설채이</b><span id="prevC"></span></div></div>
+   <div class="mrow" onclick="openScreen('unk')"><div class="avatar sm g"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="mt"><b>010-XXXX-0803</b><span id="prevU"></span></div><i class="udot" id="udot"></i></div>
+  </div></div>
+ </section>
+ <section class="app-screen" id="unk">
+  <div class="mhead"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div class="mid"><div class="avatar g"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="nm">010-XXXX-0803</div></div></div>
+  <div class="body" id="unkBody"><div class="chatlist" id="unkList"><div class="bubble them typing" id="typingU"><i></i><i></i><i></i></div></div></div>
+  <div class="mfoot"><div class="plus">+</div><div class="inp">메시지</div></div>
+ </section>
+
  <!-- BOARD -->
  <section class="app-screen" id="board">
-  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>우리학교 대나무숲 🌿</h2><div class="sub">익명으로 이야기하는 우리들의 공간</div></div><button class="back" style="margin-left:auto;font-size:15px" aria-label="검색" onclick="openSearch()">🔍</button></div>
+  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>우리학교 대나무숲 🌿</h2><div class="sub">익명으로 이야기하는 우리들의 공간</div></div><button class="back" style="margin-left:auto" aria-label="검색" onclick="openSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div>
   <div class="body">
   <div class="panel">
    <div class="tabs" id="tabs"><button class="tab on" onclick="filterPosts('전체',this)">전체</button><button class="tab" onclick="filterPosts('인기',this)">인기</button><button class="tab" onclick="filterPosts('자유',this)">자유</button><button class="tab" onclick="filterPosts('연애',this)">연애</button><button class="tab" onclick="filterPosts('목격담',this)">목격담</button><button class="tab" onclick="filterPosts('좋아요',this)">좋아요</button></div>
    <div id="posts">
-    <article class="post" data-cat="자유" data-i="7" onclick="openPost(7)"><div class="meta">익명 173 · 자유게시판 · 3분 전</div><h3>L을 가져가~</h3><p>크림 치~즈 허니</p><div class="postfoot"><button class="heart" data-heart="7" onclick="toggleLike(event,7)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">14</span></button>　 댓글 4　 조회 97</div></article>
-    <article class="post" data-cat="연애 인기" data-i="0" onclick="openPost(0)"><div class="meta">익명 184 · 연애게시판 · 12분 전</div><h3>1학년 중에 2학년 선배 사진 들고 다니는 애</h3><p>오늘 복도에서 봤는데 그 선배 본인도 알고 있는 것 같던데ㅋㅋㅋ</p><div class="postfoot"><button class="heart" data-heart="0" onclick="toggleLike(event,0)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">48</span></button>　 댓글 16　 조회 302</div></article>
-    <article class="post" data-cat="목격담 인기" data-i="1" onclick="openPost(1)"><div class="meta">익명 092 · 목격담 · 19분 전</div><h3>아까 본관 계단에서 노태하 선배 봄</h3><p>옆에 1학년 여자애랑 같이 있던데? 둘이 아는 사이인가</p><div class="postfoot"><button class="heart" data-heart="1" onclick="toggleLike(event,1)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">31</span></button>　 댓글 9　 조회 211</div></article>
-    <article class="post" data-cat="자유" data-i="2" onclick="openPost(2)"><div class="meta">익명 311 · 자유게시판 · 27분 전</div><h3>내일 수학 수행평가 있는 거 지금 알았는데 아 줴줴이야~</h3><p>나 진짜 망했음 범위도 모름</p><div class="postfoot"><button class="heart" data-heart="2" onclick="toggleLike(event,2)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">19</span></button>　 댓글 12　 조회 154</div></article>
-    <article class="post" data-cat="자유" data-i="3" onclick="openPost(3)"><div class="meta">익명 208 · 웃긴글 · 41분 전</div><h3>체육 시간에 공 맞고 쓰러진 애 보고 다들 티~원 외침ㅋㅋㅋ</h3><p>경기 시작한 줄 알았나 봄 개웃김</p><div class="postfoot"><button class="heart" data-heart="3" onclick="toggleLike(event,3)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">27</span></button>　 댓글 8　 조회 190</div></article>
-    <article class="post" data-cat="자유" data-i="4" onclick="openPost(4)"><div class="meta">익명 057 · 자유게시판 · 1시간 12분 전</div><h3>오늘 급식 디저트 뭐임 맛있더라</h3><p>후식 때문에 점심시간 기다리는 사람 나야 나</p><div class="postfoot"><button class="heart" data-heart="4" onclick="toggleLike(event,4)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">8</span></button>　 댓글 4　 조회 88</div></article>
-    <article class="post" data-cat="자유" data-i="5" onclick="openPost(5)"><div class="meta">익명 146 · 분실물 · 1시간 36분 전</div><h3>검은색 카드지갑 주운 사람 있어?</h3><p>학생증이랑 카드 들어있는데 본관 근처에서 잃어버림</p><div class="postfoot"><button class="heart" data-heart="5" onclick="toggleLike(event,5)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">3</span></button>　 댓글 2　 조회 42</div></article>
-    <article class="post" data-cat="목격담" data-i="6" onclick="openPost(6)"><div class="meta">익명 221 · 목격담 · 2시간 전</div><h3>매점 앞에서 2학년 남자애 둘이 있던데</h3><p>한 명은 키 엄청 크고 한 명은 후드 뒤집어씀</p><div class="postfoot"><button class="heart" data-heart="6" onclick="toggleLike(event,6)" aria-label="좋아요"><span class="hi">♡</span><span class="hn">5</span></button>　 댓글 3　 조회 61</div></article>
     <div class="empty" id="empty" style="display:none">좋아요한 게시글이 아직 없어요</div>
    </div>
    <div id="search" style="display:none">
@@ -255,7 +281,7 @@ svg{display:block}
     <div class="sbox"><input id="sq" type="search" placeholder="검색어를 입력하세요" aria-label="검색어" onkeydown="if(event.key==='Enter')doSearch(this.value)" oninput="if(!this.value.trim())showIdle()"><button onclick="doSearch(document.getElementById('sq').value)">검색</button></div>
     <div id="sidle">
      <div class="shead"><b>검색 기록</b><button onclick="clearHist()">전체 삭제</button></div><div class="chips" id="hist"></div>
-     <div class="shead"><b>추천 검색어</b></div><div class="chips"><button class="chip" onclick="doSearch('노태하')">노태하</button><button class="chip" onclick="doSearch('윤재결')">윤재결</button><button class="chip" onclick="doSearch('1학년')">1학년</button><button class="chip" onclick="doSearch('2학년')">2학년</button></div>
+     <div class="shead"><b>추천 검색어</b></div><div class="chips"><button class="chip" onclick="doSearch('1학년')">1학년</button><button class="chip" onclick="doSearch('2학년')">2학년</button></div>
     </div>
     <div id="sres" style="display:none"></div>
    </div>
@@ -264,13 +290,26 @@ svg{display:block}
   </div>
  </section>
 
+ <!-- GALLERY -->
+ <section class="app-screen" id="gallery">
+  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>사진</h2><div class="sub" id="gCount">사진 0장</div></div></div>
+  <div class="body"><div class="gridp" id="gGrid"></div><div class="empty" id="gEmpty" style="display:none">아직 사진이 없어요</div></div>
+ </section>
+ <div class="viewer" id="viewer">
+  <button class="vx" onclick="closeViewer()" aria-label="닫기">✕</button>
+  <button class="vnav p" onclick="stepViewer(-1)" aria-label="이전 사진"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button>
+  <img id="vImg" alt="">
+  <button class="vnav n" onclick="stepViewer(1)" aria-label="다음 사진"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button>
+  <div class="vcnt" id="vCnt"></div>
+ </div>
+
  <!-- MUSIC -->
  <section class="app-screen" id="music">
-  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>MUSIC</h2><div class="sub">오늘의 기분을 재생해</div></div></div>
+  <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>MUSIC</h2><div class="sub">돌고래밥💛</div></div></div>
   <div class="body music-body">
    <div class="art"><div class="character" id="curArt">👑</div></div>
    <h1 id="curT">GiiiRIP</h1><div class="artist" id="curA">BIGBANG</div>
-   <div class="progress"><span id="pBar"></span></div><div class="times"><span id="tCur">0:00</span><span id="tTot">--:--</span></div>
+   <div class="seek" id="seek"><div class="progress"><span id="pBar"></span></div></div><div class="times"><span id="tCur">0:00</span><span id="tTot">--:--</span></div>
    <div class="controls">
     <button class="sk" aria-label="이전 곡" onclick="stepTrack(-1)"><svg viewBox="0 0 24 24"><use href="#g-prev"/></svg></button>
     <button class="mainplay" id="mainPlay" aria-label="재생/일시정지" onclick="togglePlay()"></button>
@@ -282,7 +321,7 @@ svg{display:block}
 
  <div class="banner" id="banner" onclick="bannerTap()">
   <span class="ico sm msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span>
-  <div class="nt"><div class="nrow"><b>설채이</b><span>지금</span></div><p id="bnText"></p></div>
+  <div class="nt"><div class="nrow"><b id="bnName">설채이</b><span>지금</span></div><p id="bnText"></p></div>
  </div>
 
  <div class="indicator" id="indicator" onclick="homeBar()"><i></i></div>
@@ -292,34 +331,36 @@ svg{display:block}
 const $=id=>document.getElementById(id);
 const phone=$('phone');
 let locked=true,current='home',playing=true,cur=0,pos=0,fromSearch=false,lastQ='',curTab='전체',liked=new Set(),likeCount={};
-const APPS=['messages','board','music'];
+const APPS=['messages','board','music','msglist','unk','gallery'];
 
 /* fit the phone to the window with breathing room */
 function fit(){const s=Math.min((innerHeight-60)/852,(innerWidth-44)/393,1);phone.style.setProperty('--s',Math.max(s,.3))}
 fit();addEventListener('resize',fit);
 
 /* navigation */
-function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home')}
+function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home'&&!viewerOpen)}
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,2300)}
 const seen={msg:false,p0:false,p1:false};
-function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/3'}
-function openScreen(id){if(locked)return;if(id==='messages'){seen.msg=true;startDelivery();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
+function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});let all=n===3,f=$('td-fin');f.classList.toggle('done',all);f.setAttribute('aria-checked',all?'true':'false');$('ntCnt').textContent=(n+(all?1:0))+'/4';checkAllDone()}
+function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='messages'){seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
-function goBack(){if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
-function homeBar(){if(locked){unlock();return}if(current!=='home')goBack()}
+function goHome(){if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
+function goBack(){if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
+function homeBar(){if(locked){unlock();return}if(current!=='home')goHome()}
 function islandTap(){if(!locked)openScreen('music')}
 (function(){let sy=null,lk=$('lock');lk.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});lk.addEventListener('touchend',e=>{if(sy!==null&&sy-e.changedTouches[0].clientY>50)unlock();sy=null})})();
 
 /* chat: 채이 메시지가 한 줄씩 도착 */
-const MSGS=['야야야 일어났어????','너 지금 대나무숲 봤어?','아니 나 진짜 아무 말도 안 했는데ㅋㅋㅋㅋ','그리고 너 폰 뒤에 끼워둔 사진 있잖아','혹시 진짜 2학년 선배야?????','일단 이거 들어가 봐',{link:true}];
+const MSGS=['야야야','너 대나무숲 봤어??','아니 나 진짜 별 말 안했어 ㅠ.ㅠ','너 폰 뒤에 끼워둔 사진 있잖아','혹시 진짜 2학년 선배야?????','일단 이거 들어가 봐',{link:true}];
 let started=false,delivered=0,isTyping=false,bannerT=null;
 function nowLabel(){let d=new Date(),h=d.getHours();return '오늘 '+(h<12?'오전':'오후')+' '+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')}
-function toBottom(){let b=$('chatBody');if(b)b.scrollTop=b.scrollHeight}
-function syncTyping(){$('typing').style.display=(isTyping&&current==='messages'&&!locked)?'flex':'none';toBottom()}
-function addBubble(m){let el=document.createElement('div');if(typeof m==='object'){el.className='bubble them lc in';el.onclick=function(){openScreen('board')};el.innerHTML='<div class="lcimg"><span class="ico bam"><svg viewBox="0 0 60 60"><use href="#g-bam"/></svg></span></div><div class="lct"><b>우리학교 대나무숲</b><small>익명으로 이야기하는 우리들의 공간</small></div>'}else{el.className='bubble them in';el.textContent=m}$('chatlist').insertBefore(el,$('typing'));toBottom()}
-function showBanner(text){$('bnText').textContent=text;$('banner').classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(hideBanner,4200)}
+function toBottom(){['chatBody','unkBody'].forEach(function(id){let b=$(id);if(b)b.scrollTop=b.scrollHeight})}
+function syncTyping(){$('typing').style.display=(isTyping&&current==='messages'&&!locked)?'flex':'none';$('typingU').style.display=(unkTyping&&current==='unk')?'flex':'none';toBottom()}
+function addBubble(m){let el=document.createElement('div');if(typeof m==='object'){el.className='bubble them lc in';el.onclick=function(){openScreen('board')};el.innerHTML='<div class="lcimg"><span class="ico bam"><svg viewBox="0 0 60 60"><use href="#g-bam"/></svg></span></div><div class="lct"><b>우리학교 대나무숲</b><small>익명으로 이야기하는 우리들의 공간</small></div>'}else{el.className='bubble them in';el.textContent=m}$('chatlist').insertBefore(el,$('typing'));$('prevC').textContent=typeof m==='object'?'우리학교 대나무숲 링크':m;toBottom()}
+let bannerTarget='messages';
+function showBanner(text,name,target){$('bnName').textContent=name||'설채이';bannerTarget=target||'messages';$('bnText').textContent=text;$('banner').classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(hideBanner,4200)}
 function hideBanner(){$('banner').classList.remove('on')}
-function bannerTap(){hideBanner();openScreen('messages')}
+function bannerTap(){hideBanner();openScreen(bannerTarget,true)}
 function startDelivery(){if(started||locked)return;started=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('chatlist').insertBefore(t,$('typing'));setTimeout(nextMsg,700)}
 function nextMsg(){if(delivered>=MSGS.length)return;let m=MSGS[delivered],len=typeof m==='object'?8:m.length;isTyping=true;syncTyping();
  setTimeout(function(){isTyping=false;addBubble(m);delivered++;if(current==='messages')syncTyping();else showBanner(typeof m==='object'?'우리학교 대나무숲 링크':m);if(delivered<MSGS.length)setTimeout(nextMsg,current==='messages'?650:1700)},Math.min(1500,550+len*40))}
@@ -334,25 +375,49 @@ const WX={t:19,c:'맑음',e:'☀️',hi:22,lo:12};
 function renderWx(){$('wxT').textContent=WX.t+'°';$('wxC').textContent=WX.c;$('wxE').textContent=WX.e;$('wxHL').textContent='최고 '+WX.hi+'° · 최저 '+WX.lo+'°';$('lockWx').textContent=WX.e+' '+WX.c+' '+WX.t+'° · 최고 '+WX.hi+'° 최저 '+WX.lo+'°'}
 renderWx();
 
-/* board: filter + likes */
+/* board: posts, filter, likes, views */
+const POSTS=[
+{i:7,cat:'자유',m:'익명 173 · 자유게시판 · 3분 전',h:'L을 가져가~',p:'크림 치~즈 허니',l:14,v:97},
+{i:8,cat:'자유',m:'익명 265 · 자유게시판 · 9분 전',h:'학교 끝나고 롤 할 사람 ㄱㄱ',p:'솔랭 다이아 이상 ㄱㄱ 줴줴이야~ 티~원 엄 마이크는 필수 아님',l:7,v:64},
+{i:0,cat:'연애 인기',m:'익명 184 · 연애게시판 · 12분 전',h:'1학년 중에 2학년 선배 사진 들고 다니는 애',p:'오늘 복도에서 봤는데 그 선배 본인도 알고 있는 것 같던데ㅋㅋㅋ',l:48,v:302},
+{i:2,cat:'자유',m:'익명 311 · 자유게시판 · 27분 전',h:'내일 수학 수행평가 있는 거 지금 알았는데 아 줴줴이야~',p:'나 진짜 망했음 범위도 모름',l:19,v:154},
+{i:9,cat:'자유',m:'익명 130 · 자유게시판 · 33분 전',h:'배그 할 사람?',p:'오늘 밤 10시 스쿼드 한 자리 빔 ㅇㅇ',l:5,v:49},
+{i:3,cat:'자유',m:'익명 208 · 웃긴글 · 41분 전',h:'체육 시간에 공 맞고 쓰러진 애 보고 다들 티~원 외침ㅋㅋㅋ',p:'다시 생각해도 ㅈㄴ 웃기네 ㅋㅋㅋㅋ',l:27,v:190},
+{i:10,cat:'자유',m:'익명 078 · 자유게시판 · 52분 전',h:'올영 세일 언제야ㅠㅠ',p:'다음 세일 때 사려고 장바구니 담아놨는데 날짜를 모르겠어',l:21,v:133},
+{i:4,cat:'자유',m:'익명 057 · 자유게시판 · 1시간 12분 전',h:'어제 급식 디저트 뭐임 맛있더라',p:'후식 때문에 점심시간 기다리는 사람 나야 나',l:8,v:88},
+{i:5,cat:'자유',m:'익명 146 · 분실물 · 1시간 36분 전',h:'검은색 카드지갑 주운 사람 있어?',p:'학생증이랑 카드 들어있는데 본관 근처에서 잃어버림',l:3,v:42},
+{i:6,cat:'목격담',m:'익명 221 · 목격담 · 2시간 전',h:'매점 앞에서 2학년 남자애 둘이 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀',l:5,v:61},
+{i:1,cat:'목격담 인기',m:'익명 092 · 목격담 · 3시간 전',h:'아까 본관 계단에서 그 선배 봄',p:'옆에 1학년 여자애랑 같이 있던데? 둘이 아는 사이인가',l:31,v:211}
+];
+const comments=[];
+comments[0]=['익명 184','이거 혹시 그 사진 들고 다닌다는 1학년?','익명 092','그 선배가 찾으러 다닌다는 얘기 들음ㅋㅋ','익명 311','둘이 뭐임 나만 몰라?','익명 221','사진 뭔 사진인데','↳익명 057','증명사진이라던데 맞음?','↳익명 208','그걸 왜 들고 다녀ㅋㅋㅋㅋ','익명 146','나도 복도에서 봄 폰케이스 뒤에 끼워놨던데','익명 311','헐 그 선배 알고 있었음??','↳익명 092','알고도 모른 척 해주는 거면 더 웃김','익명 173','이거 소설이냐 ㅋㅋㅋㅋ','↳익명 184','진짜임 내가 직접 봄ㅋㅋ','익명 221','1학년 누군지 아는 사람','↳익명 057','다들 진정해 일단 저 둘이 무슨 사이인지부터 알아야지','익명 265','이거 드라마 각이다','익명 208','선배가 먼저 아는 척했다는 얘기도 들었는데ㅋㅋ','↳익명 146','일단 팝콘 가져옴 🍿'];
+comments[1]=['익명 057','그 선배 맞음 옆에 있던 애 1학년 같던데','익명 221','둘이 엄청 자연스럽던데?','↳익명 092','친한 선후배인가','익명 184','나도 봄 계단 올라가면서 둘이 뭐라 뭐라 하던데ㅋㅋ','익명 311','그 선배 원래 1학년이랑 같이 다니는 스타일 아닌데','익명 146','혹시 아까 말한 사진 들고 다닌다는 애랑 같은 사람 아님?','↳익명 208','오 연결되네ㅋㅋㅋ','익명 092','아직 모름 더 알아보고 올게','↳익명 057','탐정단 모집함ㅋㅋㅋㅋ'];
+comments[2]=['익명 208','뭐냐 줴줴이야~','↳익명 311','아 진짜 누가 범위 좀 알려줘ㅠㅠ','익명 092','아 이 글 보고 나도 알았다 고맙다','익명 146','다 같이 망하면 공평하잖아','↳익명 057','티~원','익명 221','범위 3단원까지임 쌤이 아까 말함','↳익명 311','헉 진짜? 고마워 살았다','익명 184','계산기도 챙겨야 됨','익명 265','난 오늘 밤샘 각이다','익명 130','수행평가는 원래 전날에 해야 제맛','↳익명 311','그건 아님ㅠㅠ','익명 078','수학쌤 채점 빡세던데 화이팅'];
+comments[3]=['익명 311','그거 나임','↳익명 208','아 살아있었네','익명 092','티원은 왜 부르는데 ㅅㅂㅋㅋㅋ','익명 184','누가 경기 시작 휘슬도 불어줌?','익명 221','쓰러진 애가 일어나면서 줴줴이야 하는 거 상상됨','↳익명 311','다음엔 심판도 불러줘ㅋㅋㅋ','익명 057','체육쌤도 웃참 못 하고 돌아섬','익명 146','이거 올해 체육 명장면 인정'];
+comments[4]=['익명 221','오늘 후식도 괜찮음 ㅇㅇ','↳익명 057','내일도 나오면 좋겠다','익명 146','후식 하나에 이렇게 행복해하는 것 좀 봐','↳익명 208','오늘 디저트는 진짜 장원영 디저트 인정ㅋㅋ'];
+comments[5]=['익명 057','학생증에 적힌 이름 확인하고 교무실에 맡겨둘게','↳익명 146','고마워요!'];
+comments[6]=['익명 092','후드 뒤집어쓴 애 윤재결 아님?','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','너도 아는 사람 아님?','↳익명 221','엄 아뇨아뇨아뇨아뇨 나는 진짜 모름ㅋㅋ'];
+comments[7]=['익명 208','ㅋㅋㅋㅋㅋㅋㅋㅋ','익명 311','크림 치이이이즈 허니~','익명 092','L을 가져가~~~~','↳익명 184','아 나도 모르게 따라 부름 ㅋㅋㅋ'];
+comments[8]=['익명 092','나 다이아4인데 껴줘도 됨?','↳익명 265','ㅇㅇ 되지 8시에 켤게','익명 184','티~원 줴줴이야~ 나는 에메랄드라 눈물남','익명 221','엄 ㅋㅋㅋㅋㅋ 시험기간인데 롤 하자고?','↳익명 265','시험은 내일의 내가 함'];
+comments[9]=['익명 208','나 ㄱㄱ 닉네임 뭐임','↳익명 130','카톡 아이디 적어주셈','익명 311','수행평가 해야 되는데 줴줴이야~','↳익명 057','수행은 배그가 우선이지ㅋㅋ'];
+comments[10]=['익명 316','다음 주에 한대~! 나도 기다리는 중이야 ㅎㅎ','↳익명 078','헉 진짜요?? 감사합니다 !','익명 078','그럼 틴트도 사고 싶은데 추천해줄 수 있어?','↳익명 316','응응 좋아! 롬앤 쥬시 래스팅 틴트 진짜 예뻐~ 촉촉하게 발려서 학교 갈 때도 부담 없어 💕','↳익명 078','꺄 추천 감사해요 🥹💕 바로 담을게요!','↳익명 316','헤헷 세일 때 같이 사자~ 🥰','↳익명 047','꿀팁 감사합니다 🙏 저장하고 가요~','익명 092','오 정보 감사해요!! 팔로우하고 갑니다 🫶','익명 407','💄 틴트 꿀템 정보! 팔로우 후 댓글에 \'올영\' 남겨주시면, 숨겨진 꿀템 정보와 구매 링크를 DM으로 바로 전달해 드립니다. (비공개 계정은 DM 발송이 어려워요!)','↳익명 078','올영','↳익명 092','앜ㅋㅋㅋ 이걸 여기서 볼 줄이야'];
+const views={};
+POSTS.forEach(x=>{likeCount[x.i]=x.l;views[x.i]=x.v});
+const viewed=new Set();
+function postHTML(x){return `<article class="post" data-cat="${x.cat}" data-i="${x.i}" onclick="openPost(${x.i})"><div class="meta">${x.m}</div><h3>${x.h}</h3><p>${x.p}</p><div class="postfoot"><button class="heart" data-heart="${x.i}" onclick="toggleLike(event,${x.i})" aria-label="좋아요"><span class="hi">♡</span><span class="hn">${x.l}</span></button>　 댓글 ${comments[x.i].length/2}　 조회 <span class="vn" data-v="${x.i}">${x.v}</span></div></article>`}
+$('empty').insertAdjacentHTML('beforebegin',POSTS.map(postHTML).join(''));
 function filterPosts(cat,el){curTab=cat;fromSearch=false;document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));el.classList.add('on');$('detail').style.display='none';$('search').style.display='none';$('posts').style.display='block';applyFilter()}
 function applyFilter(){let shown=0;document.querySelectorAll('#posts .post').forEach(p=>{let ok=curTab==='전체'||(curTab==='좋아요'?liked.has(+p.dataset.i):p.dataset.cat.includes(curTab));p.style.display=ok?'block':'none';if(ok)shown++});$('empty').style.display=shown?'none':'block'}
-document.querySelectorAll('#posts .post[data-i]').forEach(p=>{likeCount[+p.dataset.i]=+p.querySelector('.hn').textContent});
 function heartHTML(i){let on=liked.has(i);return `<button class="heart${on?' liked':''}" data-heart="${i}" onclick="toggleLike(event,${i})" aria-label="좋아요"><span class="hi">${on?'♥':'♡'}</span><span class="hn">${likeCount[i]}</span></button>`}
 function toggleLike(e,i){e.stopPropagation();if(liked.has(i)){liked.delete(i);likeCount[i]--}else{liked.add(i);likeCount[i]++}document.querySelectorAll(`[data-heart="${i}"]`).forEach(b=>{b.classList.toggle('liked',liked.has(i));b.querySelector('.hi').textContent=liked.has(i)?'♥':'♡';b.querySelector('.hn').textContent=likeCount[i]});applyFilter()}
-
-const comments=[
-['익명 184','이거 혹시 그 사진 들고 다닌다는 1학년?','익명 092','노태하 선배가 찾으러 다닌다는 얘기 들음ㅋㅋ','익명 311','둘이 뭐임 나만 몰라?'],
-['익명 057','노태하 선배 맞음 옆에 있던 애 1학년 같던데','익명 221','둘이 엄청 자연스럽던데?','익명 092','친한 선후배인가'],
-['익명 208','뭐냐 줴줴이야~','익명 311','수행평가 범위 어디까지임 나도 지금 앎','익명 092','아 이 글 보고 나도 알았다 고맙다','익명 146','다 같이 망하면 공평하잖아','익명 057','티~원'],
-['익명 311','그거 나임','익명 208','아 살아있었네','익명 092','티원은 왜 부르는데 ㅅㅂㅋㅋㅋ','익명 184','누가 경기 시작 휘슬도 불어줌?'],
-['익명 221','오늘 후식 괜찮았음','익명 057','내일도 나오면 좋겠다','익명 146','줴줴이야~ 후식 하나에 이렇게 행복해하는 것 좀 봐','익명 208','오늘 디저트는 진짜 장원영 디저트 인정ㅋㅋ'],
-['익명 146','학생증에 적힌 이름 확인하고 교무실에 맡겨둘게','익명 057','고마워요!'],
-['익명 092','후드 뒤집어쓴 애 윤재결 아님?','익명 184','아는 사람은 다 아는 조합이네','익명 057','너도 아는 사람 아님?','익명 221','엄 아뇨아뇨아뇨아뇨 나는 진짜 모름ㅋㅋ'],
-['익명 208','ㅋㅋㅋㅋㅋㅋㅋㅋ','익명 311','크림 치이이이즈 허니~','익명 092','L을 가져가~~~~','익명 184','아 나도 모르게 따라 부름 ㅋㅋㅋ']
-];
 function postEl(i){return document.querySelector(`#posts .post[data-i="${i}"]`)}
-function openPost(i){if(i===0)seen.p0=true;if(i===1)seen.p1=true;let p=postEl(i);fromSearch=$('search').style.display!=='none';$('search').style.display='none';$('tabs').style.display='flex';$('posts').style.display='none';let d=$('detail');d.style.display='block';d.innerHTML=`<button class="tab" onclick="closePost()">← 목록으로</button><div class="post" style="cursor:default"><div class="meta">${p.querySelector('.meta').textContent}</div><h3>${p.querySelector('h3').textContent}</h3><p>${p.querySelector('p').textContent}</p><div class="postfoot">${heartHTML(i)}　 댓글 ${comments[i].length/2}　 조회 302</div></div><h3 style="font-size:15px">댓글</h3>${comments[i].map((c,j)=>j%2===0?`<div style="font-size:12px;color:#6f7a8c;margin-top:12px">${c}</div>`:`<div style="font-size:14px;padding:8px 0;border-bottom:1px solid #edf0f4">${c}</div>`).join('')}<div style="font-size:12px;color:#8a93a1;margin-top:16px">로그인 없이 둘러보는 익명 게시판</div>`}
+function openPost(i){if(i===0)seen.p0=true;if(i===1)seen.p1=true;
+ if(!viewed.has(i)){viewed.add(i);views[i]++;document.querySelectorAll(`[data-v="${i}"]`).forEach(e=>{e.textContent=views[i]})}
+ let p=postEl(i);fromSearch=$('search').style.display!=='none';$('search').style.display='none';$('tabs').style.display='flex';$('posts').style.display='none';let d=$('detail');d.style.display='block';d.innerHTML=`<button class="tab" onclick="closePost()">← 목록으로</button><div class="post" style="cursor:default"><div class="meta">${p.querySelector('.meta').textContent}</div><h3>${p.querySelector('h3').textContent}</h3><p>${p.querySelector('p').textContent}</p><div class="postfoot">${heartHTML(i)}　 댓글 ${comments[i].length/2}　 조회 ${views[i]}</div></div><h3 style="font-size:15px">댓글</h3>${commentsHTML(i)}`;
+}
+function commentsHTML(i){let a=comments[i],g=[];for(let j=0;j<a.length;j+=2){if(a[j].charAt(0)==='↳'&&g.length)g[g.length-1].r.push([a[j].slice(1),a[j+1]]);else g.push({n:a[j],t:a[j+1],r:[]})}
+ return g.map(c=>`<div class="cm"><div class="cmn">${c.n}</div><div class="cmt">${c.t}</div>${c.r.length?`<button class="rtog" data-n="${c.r.length}" onclick="toggleRep(this)">답글 ${c.r.length}개 보기</button><div class="reps">${c.r.map(r=>`<div class="rp"><div class="cmn">${r[0]}</div><div class="cmt">${r[1]}</div></div>`).join('')}</div>`:''}</div>`).join('')}
+function toggleRep(b){let on=b.nextElementSibling.classList.toggle('open');b.textContent=on?'답글 접기':'답글 '+b.dataset.n+'개 보기'}
 function closePost(){$('detail').style.display='none';if(fromSearch){fromSearch=false;openSearch(lastQ);return}$('posts').style.display='block'}
 
 /* board: search */
@@ -369,8 +434,36 @@ function doSearch(q){q=(q||'').trim();if(!q)return;lastQ=q;$('sq').value=q;hist=
  info.textContent=hit?`‘${q}’ 검색 결과 ${hit}개`:`‘${q}’에 대한 검색 결과가 없어요`;
  $('sidle').style.display='none';box.style.display='block'}
 
+/* 모르는 번호 문자 : 오늘 할 일을 다 채우면 실시간으로 도착 */
+const UNK_NUM='010-XXXX-0803',UNK=['자기 뭐해','얼른 나랑 대화하러 안 오구','빨리와 기다릴게❤️'];
+let unkStarted=false,unkDelivered=0,unkTyping=false,unkBadge=0,todoDone=false;
+function checkAllDone(){if(!todoDone&&seen.msg&&seen.p0&&seen.p1){todoDone=true;setTimeout(startUnknown,400)}}
+function renderBadge(){let b=$('badge');b.textContent=unkBadge;b.style.display=unkBadge?'grid':'none';$('udot').style.display=unkBadge?'block':'none'}
+function startUnknown(){if(unkStarted)return;unkStarted=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));setTimeout(nextUnk,900)}
+function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];unkTyping=true;syncTyping();
+ setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;
+  if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
+  if(unkDelivered<UNK.length)setTimeout(nextUnk,1800)},Math.min(1600,600+m.length*45))}
+
+/* gallery : 깃허브에 올린 내 사진 연결
+   방법 1) GH 에 깃허브 아이디(owner)와 저장소 이름(repo)을 적으면 path 폴더 안의 사진이 자동으로 나와요.
+   방법 2) PHOTOS 에 파일 경로나 주소를 직접 적어도 돼요. 예) ['photos/1.jpg'] */
+const GH={owner:'',repo:'',path:'photos',branch:'main'};
+const PHOTOS=[];
+let gList=[],gIdx=0,viewerOpen=false;
+function renderGallery(){let g=$('gGrid');g.innerHTML='';gList.forEach(function(src,i){let b=document.createElement('button');b.className='gp';b.setAttribute('aria-label','사진 '+(i+1)+' 크게 보기');let im=document.createElement('img');im.loading='lazy';im.alt='';im.src=src;im.onerror=function(){b.style.display='none'};b.appendChild(im);b.onclick=function(){openViewer(i)};g.appendChild(b)});$('gCount').textContent='사진 '+gList.length+'장';$('gEmpty').style.display=gList.length?'none':'block'}
+function loadGallery(){let list=PHOTOS.slice();
+ if(GH.owner&&GH.repo){fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path+'?ref='+GH.branch).then(function(r){return r.ok?r.json():[]}).then(function(a){let g=a.filter(function(f){return f.type==='file'&&/\.(jpe?g|png|gif|webp)$/i.test(f.name)}).sort(function(x,y){return x.name.localeCompare(y.name,undefined,{numeric:true})}).map(function(f){return f.download_url});gList=g.concat(list);renderGallery()}).catch(function(){gList=list;renderGallery()})}
+ else{gList=list;renderGallery()}}
+function showViewer(){$('vImg').src=gList[gIdx];$('vCnt').textContent=(gIdx+1)+' / '+gList.length}
+function openViewer(i){gIdx=i;showViewer();viewerOpen=true;$('viewer').classList.add('open');setUI()}
+function closeViewer(){viewerOpen=false;$('viewer').classList.remove('open');setUI()}
+function stepViewer(d){if(!gList.length)return;gIdx=(gIdx+d+gList.length)%gList.length;showViewer()}
+(function(){let x=null,v=$('viewer');v.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',function(e){if(x!==null){let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)stepViewer(dx<0?1:-1)}x=null})})();
+loadGallery();
+
 /* music */
-const tracks=[{t:'GiiiRIP',a:'BIGBANG',e:'👑',u:'https://youtu.be/4EFxXjiWDOM'},{t:'WONDERFUL',a:'BIGBANG',e:'🐻',u:'https://youtu.be/0AeO9WUWbcA'},{t:'RUIN MY LIFE',a:'BOYNEXTDOOR',e:'🐱',u:'https://youtu.be/vdK2_lGFtog'},{t:'SPIN OFF',a:'IVE',e:'🐰',u:'https://youtu.be/Q9DcCRjkf1Y'},{t:'FIRE STARTER',a:'K/DA',e:'🔥',u:'https://youtu.be/Mmw-PpWhKFg'}];
+const tracks=[{t:'GiiiRIP',a:'BIGBANG',e:'👑',d:165,u:'https://youtu.be/4EFxXjiWDOM'},{t:'Wonderful',a:'BIGBANG',e:'🐯',d:210,u:'https://youtu.be/0AeO9WUWbcA'},{t:'Ruin My Life',a:'BOYNEXTDOOR',e:'🐱',d:185,u:'https://youtu.be/vdK2_lGFtog'},{t:'CRUMBS',a:'IVE',e:'🐰',d:201,u:'https://youtu.be/Q9DcCRjkf1Y'},{t:'FIRESTARTER',a:'K/DA',e:'🔥',d:187,u:'https://youtu.be/Mmw-PpWhKFg'}];
 const icon=n=>`<svg viewBox="0 0 24 24"><use href="#g-${n}"/></svg>`;
 function renderMusic(){let t=tracks[cur],ic=icon(playing?'pause':'play');
  $('curArt').textContent=t.e;$('curT').textContent=t.t;$('curA').textContent=t.a;
@@ -383,7 +476,12 @@ function stepTrack(d){cur=(cur+d+tracks.length)%tracks.length;pos=0;playing=true
 function openYT(e,i){e.stopPropagation();window.open(tracks[i].u,'_blank','noopener')}
 function fmt(x){return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
 function drawTime(){let t=tracks[cur];$('tCur').textContent=fmt(pos);$('tTot').textContent=t.d?fmt(t.d):'--:--';$('pBar').style.width=t.d?(pos/t.d*100)+'%':'0'}
-setInterval(function(){let t=tracks[cur];if(!playing||!t.d)return;pos++;if(pos>=t.d){stepTrack(1);return}drawTime()},1000);
+let seeking=false;
+(function(){let w=$('seek');function set(e){let r=$('pBar').parentNode.getBoundingClientRect(),t=tracks[cur];if(!t.d)return;pos=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*t.d);drawTime()}
+ w.addEventListener('pointerdown',function(e){seeking=true;w.classList.add('drag');try{w.setPointerCapture(e.pointerId)}catch(x){}set(e)});
+ w.addEventListener('pointermove',function(e){if(seeking)set(e)});
+ ['pointerup','pointercancel'].forEach(function(n){w.addEventListener(n,function(){seeking=false;w.classList.remove('drag')})})})();
+setInterval(function(){let t=tracks[cur];if(!playing||!t.d||seeking)return;pos++;if(pos>=t.d){stepTrack(1);return}drawTime()},1000);
 renderMusic();
 </script>
 </body>
