@@ -39,6 +39,7 @@ svg{display:block}
 
 /* ---------- lock screen ---------- */
 .lock{position:absolute;inset:0;z-index:20;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(30,45,70,.28);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),filter .5s ease}
+.lock{touch-action:none;-webkit-user-select:none;user-select:none}
 .lock.gone{opacity:0;transform:translateY(-26px) scale(1.04);filter:blur(10px);pointer-events:none}
 .lock .ldate{position:absolute;top:80px;left:0;right:0;font-size:20px;font-weight:600;opacity:.92}
 .lock .lclock{position:absolute;top:102px;left:0;right:0;font-size:98px;line-height:1.1;font-weight:600;letter-spacing:-3px;opacity:.94}
@@ -73,6 +74,7 @@ svg{display:block}
 .todo li{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid rgba(120,100,50,.14);font-size:15px;pointer-events:none;user-select:none;-webkit-user-select:none}
 .cb{width:22px;height:22px;border-radius:7px;border:2px solid #c8ae62;flex:none;position:relative;transition:background .35s,border-color .35s}
 .cb:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .3s .15s}
+.todo li.hid{display:none}.todo li.rev{animation:bin .45s ease-out}
 .todo li.done .cb{background:#e0a93a;border-color:#e0a93a}.todo li.done .cb:after{transform:rotate(45deg) scale(1)}
 .todo li span{background:linear-gradient(#a59c86,#a59c86) no-repeat 0 58%/0 1.5px;transition:background-size .5s ease,color .4s}
 .todo li.done span{background-size:100% 1.5px;color:#a59c86}
@@ -113,6 +115,8 @@ svg{display:block}
 .lct{padding:10px 13px 12px}.lct b{display:block;font-size:15px}.lct small{display:block;font-size:12px;color:#6b7587;margin-top:2px}
 .banner{position:absolute;z-index:35;top:58px;left:10px;right:10px;display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:26px;background:rgba(250,250,252,.84);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 10px 30px rgba(30,45,70,.22);color:#1f2633;transform:translateY(-160%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.9,.25,1.05),opacity .35s;cursor:pointer}
 .banner.on{transform:none;opacity:1;pointer-events:auto}
+.toast{position:absolute;z-index:40;left:34px;right:34px;bottom:150px;padding:13px 16px;border-radius:22px;background:rgba(250,250,252,.88);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 10px 30px rgba(30,45,70,.22);color:#1f2633;font-size:14.5px;font-weight:600;text-align:center;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.9,.25,1.05)}
+.toast.on{opacity:1;transform:none}
 .banner .nt{flex:1;min-width:0}.banner .nrow{display:flex;justify-content:space-between;font-size:12px;color:#5d6a7d}.banner .nrow b{font-size:15px;color:#1f2633}.banner p{margin:2px 0 0;font-size:15px;color:#3b4658;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* board */
@@ -231,9 +235,9 @@ svg{display:block}
     <div class="ntitle">오늘 할 일</div>
     <ul class="todo">
      <li id="td-msg" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>메시지 확인</span></li>
-     <li id="td-p0" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>대나무숲 내 얘기 찾기</span></li>
-     <li id="td-p1" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>본관 계단 게시글 찾기</span></li>
-     <li id="td-fin" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>설채이 가만 안 둬😡 (매점 쏘게 하기)</span></li>
+     <li id="td-p0" class="hid" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>대나무숲 내 얘기 찾기</span></li>
+     <li id="td-p1" class="hid" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>본관 계단 게시글 찾기</span></li>
+     <li id="td-fin" class="hid" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>설채이 가만 안 둬😡 (매점 쏘게 하기)</span></li>
     </ul>
    </div>
   </div>
@@ -320,6 +324,7 @@ svg{display:block}
   </div>
  </section>
 
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
  <div class="banner" id="banner" onclick="bannerTap()">
   <span class="ico sm msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span>
   <div class="nt"><div class="nrow"><b id="bnName">채이</b><span>지금</span></div><p id="bnText"></p></div>
@@ -342,14 +347,30 @@ fit();addEventListener('resize',fit);
 function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home'&&!viewerOpen)}
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,1100)}
 const seen={msg:false,p0:false,p1:false};
-function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/4';checkAllDone()}
-function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
+function renderTodo(){let n=0;['td-p0','td-p1','td-fin'].forEach(function(id){let el=$(id);if(seen.msg&&el.classList.contains('hid')){el.classList.remove('hid');el.classList.add('rev')}});[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/4';checkAllDone()}
+let toastT;function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+function openScreen(id,force){if(locked)return;if(!seen.msg&&id!=='messages'&&id!=='home'){toast('오늘 할 일부터 먼저 확인해 주세요 📝');return}if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
 function goBack(){if(current==='gallery'&&gAlbum!==null){gAlbum=null;renderGallery();return}if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
 function homeBar(){if(locked){unlock();return}if(current!=='home')goHome()}
 function islandTap(){if(!locked)openScreen('music')}
-(function(){let sy=null,lk=$('lock');lk.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});lk.addEventListener('touchend',e=>{if(sy!==null&&sy-e.changedTouches[0].clientY>50)unlock();sy=null})})();
+(function(){let lk=$('lock'),hm=$('home'),sy=null,t0=0,dy=0,drag=false,moved=false,pid=null;
+ function prog(){return Math.min(1,-dy/320)}
+ function apply(){let p=prog();lk.style.transition='none';lk.style.transform='translateY('+dy+'px) scale('+(1+p*.04)+')';lk.style.opacity=1-p*.9;lk.style.filter='blur('+(p*8)+'px)';
+  hm.style.transition='none';hm.style.opacity=p;hm.style.transform='scale('+(1.12-.12*p)+')';hm.style.filter='blur('+((1-p)*8)+'px)'}
+ function clear(){['transition','transform','opacity','filter'].forEach(function(k){lk.style[k]='';hm.style[k]=''})}
+ lk.addEventListener('pointerdown',function(e){if(!locked)return;sy=e.clientY;t0=Date.now();dy=0;drag=false;moved=false;pid=e.pointerId});
+ lk.addEventListener('pointermove',function(e){if(sy===null||e.pointerId!==pid)return;let d=(e.clientY-sy)/vScale0();dy=Math.min(0,d);
+  if(!drag&&-dy>8){drag=true;moved=true;try{lk.setPointerCapture(pid)}catch(x){}}
+  if(drag)apply()});
+ function vScale0(){let r=phone.getBoundingClientRect();return r.width/phone.offsetWidth||1}
+ function end(){if(sy===null)return;let was=drag,v=-dy/Math.max(1,Date.now()-t0);sy=null;drag=false;
+  if(!was){return}
+  if(-dy>130||(-dy>40&&v>.6)){clear();unlock()}else{clear()}
+  dy=0}
+ lk.addEventListener('pointerup',end);lk.addEventListener('pointercancel',end);
+ lk.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)})();
 
 /* chat: 채이 메시지가 한 줄씩 도착 */
 const MSGS=['너 대나무숲 봤어??','아니 난 주위 애들한테만 말 했다구..ㅠ','그것보다 너 폰 뒤에 끼워둔 증사 말야','진짜 노태하 선배야?????','이거 진짜냐구우!!!',{link:true}];
@@ -441,10 +462,11 @@ let chatUnread=1;
 function renderBadge(){let n=unkBadge+chatUnread,b=$('badge');b.textContent=n;b.style.display=n?'grid':'none';$('udot').style.display=unkBadge?'block':'none';$('cdot').style.display=chatUnread?'block':'none'}
 function startUnknown(){if(unkStarted)return;unkStarted=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));setTimeout(nextUnk,900)}
 function lateUnk(){if(UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참는다?!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
+function lateUnk2(){if(UNK.length>UNK_BASE+1)return;UNK.push('켁... ㅋ켁..');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
 function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];unkTyping=true;syncTyping();
  setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;
   if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
-  if(unkDelivered<UNK.length)setTimeout(nextUnk,1800);if(unkDelivered===UNK_BASE)setTimeout(lateUnk,180000)},Math.min(1600,600+m.length*45))}
+  if(unkDelivered<UNK.length)setTimeout(nextUnk,1800);if(unkDelivered===UNK_BASE)setTimeout(lateUnk,180000);if(unkDelivered===UNK_BASE+1)setTimeout(lateUnk2,60000)},Math.min(1600,600+m.length*45))}
 
 /* gallery : 앨범(폴더)별로 사진 보기 — 앨범 순서는 가나다 순
    사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
