@@ -258,7 +258,7 @@ svg{display:block}
  <section class="app-screen" id="msglist">
   <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>메시지</h2></div></div>
   <div class="body"><div class="panel" style="padding:4px 16px">
-   <div class="mrow" onclick="openScreen('messages',true)"><div class="avatar sm">설</div><div class="mt"><b>설채이</b><span id="prevC"></span></div></div>
+   <div class="mrow" onclick="openScreen('messages',true)"><div class="avatar sm">채</div><div class="mt"><b>채이</b><span id="prevC"></span></div></div>
    <div class="mrow" onclick="openScreen('unk')"><div class="avatar sm g"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="mt"><b>010-XXXX-0803</b><span id="prevU"></span></div><i class="udot" id="udot"></i></div>
   </div></div>
  </section>
@@ -309,7 +309,7 @@ svg{display:block}
   <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>MUSIC</h2><div class="sub">돌고래밥💛</div></div></div>
   <div class="body music-body">
    <div class="art"><div class="character" id="curArt">👑</div></div>
-   <h1 id="curT">GiiiRIP</h1><div class="artist" id="curA">BIGBANG</div>
+   <h1 id="curT">기립 (GiiiRIP)</h1><div class="artist" id="curA">BIGBANG (빅뱅)</div>
    <div class="seek" id="seek"><div class="progress"><span id="pBar"></span></div></div><div class="times"><span id="tCur">0:00</span><span id="tTot">--:--</span></div>
    <div class="controls">
     <button class="sk" aria-label="이전 곡" onclick="stepTrack(-1)"><svg viewBox="0 0 24 24"><use href="#g-prev"/></svg></button>
@@ -352,14 +352,14 @@ function islandTap(){if(!locked)openScreen('music')}
 (function(){let sy=null,lk=$('lock');lk.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});lk.addEventListener('touchend',e=>{if(sy!==null&&sy-e.changedTouches[0].clientY>50)unlock();sy=null})})();
 
 /* chat: 채이 메시지가 한 줄씩 도착 */
-const MSGS=['야야야','너 대나무숲 봤어??','아니 나 진짜 별 말 안했어 ㅠ.ㅠ','너 폰 뒤에 끼워둔 사진 있잖아','혹시 진짜 2학년 선배야?????','일단 이거 들어가 봐',{link:true}];
+const MSGS=['야야야','너 대나무숲 봤어??','아니 나 진짜 별 말 안했다구ㅠ','근데 너 폰 뒤에 끼워둔 사진 말야','진짜 노태하 선배야?????','일단 이거 들어가 봐',{link:true}];
 let started=false,delivered=0,isTyping=false,bannerT=null;
 function nowLabel(){let d=new Date(),h=d.getHours();return '오늘 '+(h<12?'오전':'오후')+' '+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')}
 function toBottom(){['chatBody','unkBody'].forEach(function(id){let b=$(id);if(b)b.scrollTop=b.scrollHeight})}
 function syncTyping(){$('typing').style.display=(isTyping&&current==='messages'&&!locked)?'flex':'none';$('typingU').style.display=(unkTyping&&current==='unk')?'flex':'none';toBottom()}
 function addBubble(m){let el=document.createElement('div');if(typeof m==='object'){el.className='bubble them lc in';el.onclick=function(){openScreen('board')};el.innerHTML='<div class="lcimg"><span class="ico bam"><svg viewBox="0 0 60 60"><use href="#g-bam"/></svg></span></div><div class="lct"><b>우리학교 대나무숲</b><small>익명으로 이야기하는 우리들의 공간</small></div>'}else{el.className='bubble them in';el.textContent=m}$('chatlist').insertBefore(el,$('typing'));$('prevC').textContent=typeof m==='object'?'우리학교 대나무숲 링크':m;toBottom()}
 let bannerTarget='messages';
-function showBanner(text,name,target){$('bnName').textContent=name||'설채이';bannerTarget=target||'messages';$('bnText').textContent=text;$('banner').classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(hideBanner,4200)}
+function showBanner(text,name,target){$('bnName').textContent=name||'채이';bannerTarget=target||'messages';$('bnText').textContent=text;$('banner').classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(hideBanner,4200)}
 function hideBanner(){$('banner').classList.remove('on')}
 function bannerTap(){hideBanner();openScreen(bannerTarget,true)}
 function startDelivery(){if(started||locked)return;started=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('chatlist').insertBefore(t,$('typing'));setTimeout(nextMsg,700)}
@@ -379,29 +379,29 @@ renderWx();
 /* board: posts, filter, likes, views */
 const POSTS=[
 {i:7,cat:'자유',m:'익명 173 · 자유게시판 · 3분 전',h:'L을 가져가~',p:'크림 치~즈 허니',l:14,v:97},
-{i:8,cat:'자유',m:'익명 265 · 자유게시판 · 9분 전',h:'학교 끝나고 롤 ㄱ?',p:'솔랭 다야 이상 ㄱㄱ 마이크는 필수ㄴ',l:7,v:64},
-{i:0,cat:'연애 인기',m:'익명 184 · 연애게시판 · 12분 전',h:'1학년 중에 2학년 선배 사진 들고 다니는 애',p:'오늘 복도에서 봤는데 그 선배 본인도 알고 있는 것 같던데ㅋㅋㅋ',l:48,v:302},
+{i:8,cat:'자유',m:'익명 265 · 자유게시판 · 9분 전',h:'학교 끝나고 롤 ㄱ?',p:'솔랭 다야 이상 ㄱㄱ 마이크 필수ㄴ',l:7,v:64},
+{i:0,cat:'연애 인기',m:'익명 184 · 연애게시판 · 12분 전',h:'1학년 중에 2학년 선배 사진 들고 다니는 애',p:'오늘 복도에서 봤는데 ㄹㅇ 둘이 사귀는 거 같던데ㅋㅋㅋ',l:48,v:302},
 {i:2,cat:'자유',m:'익명 311 · 자유게시판 · 27분 전',h:'아 줴줴이야~',p:'내일 수학 수행평가 있는 거 지금 앎ㅋ 범위도 모름',l:19,v:154},
 {i:9,cat:'자유',m:'익명 130 · 자유게시판 · 33분 전',h:'배그 할 사람?',p:'오늘 밤 10시 스쿼드 한 자리 빔 ㅇㅇ',l:5,v:49},
-{i:3,cat:'자유',m:'익명 208 · 웃긴글 · 41분 전',h:'체육 시간에 공 맞고 쓰러진 애 보고 다들 티~원 외침ㅋㅋㅋ',p:'타이밍이 ㅈㄴ 웃기네 ㅋㅋㅋㅋ',l:27,v:190},
-{i:10,cat:'자유',m:'익명 078 · 자유게시판 · 52분 전',h:'올영 세일 언제야ㅠㅠ',p:'다음 세일 때 사려고 장바구니 담아놨는데 날짜를 모르겠어 알려줄 천사님 어디계실까용',l:21,v:133},
-{i:4,cat:'자유',m:'익명 057 · 자유게시판 · 1시간 12분 전',h:'어제 급식 디저트 뭐임 야르하던데',p:'후식 때문에 점심시간 기다리는 사람 나야 나',l:8,v:88},
+{i:3,cat:'자유',m:'익명 208 · 웃긴글 · 41분 전',h:'체육 시간에 공 맞고 쓰러진 애 보고 다들 티~원 외침ㅋㅋㅋ',p:'타이밍이 ㅈ 대네 ㅋㅋㅋㅋ',l:27,v:190},
+{i:10,cat:'자유',m:'익명 078 · 자유게시판 · 52분 전',h:'올영 세일 언제야ㅠㅠ',p:'다음 세일 때 사려고 장바구니 담아놨는데 날짜를 모르겠어 알려줄 천사님 계세야?',l:21,v:133},
+{i:4,cat:'자유',m:'익명 057 · 자유게시판 · 1시간 12분 전',h:'어제 급식 디저트 뭐임? 개야르하던데',p:'후식 때문에 점심시간 기다리는 사람 나야 나~',l:8,v:88},
 {i:5,cat:'자유',m:'익명 146 · 분실물 · 1시간 36분 전',h:'검은색 카드지갑 주운 사람 있어?',p:'학생증이랑 카드 들어있는데 본관 근처에서 잃어버림 젭알ㅠㅠ',l:3,v:42},
-{i:6,cat:'목격담',m:'익명 221 · 목격담 · 2시간 전',h:'매점 앞에서 2학년 선배 둘 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀',l:5,v:61},
+{i:6,cat:'목격담',m:'익명 221 · 목격담 · 2시간 전',h:'매점 앞에서 2학년 선배 둘 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀 혹시 소문의 주인공들이심?',l:5,v:61},
 {i:1,cat:'목격담 인기',m:'익명 092 · 목격담 · 3시간 전',h:'아까 본관 계단에서 그 선배 봄',p:'옆에 1학년 여자애랑 같이 있던데? 둘이 아는 사이인가',l:31,v:211}
 ];
 const comments=[];
-comments[0]=['익명 184','이거 혹시 그 사진 들고 다닌다는 1학년?','익명 092','그 선배가 찾으러 다닌다는 얘기 들음ㅋㅋ','익명 311','둘이 뭐임 나만 몰라?','익명 221','뭔 사진인데','↳익명 057','증명사진이라던데 맞음?','↳익명 208','그걸 왜 들고 다님ㅋㅋ','익명 146','나도 복도에서 봄 폰케이스 뒤에 끼워놨던데','익명 311','헐 둘이 사궈??','↳익명 092','빼박이지','익명 173','이거 소설이냐 ㅋㅋㅋㅋ','↳익명 184','진짜임 내가 직접 봄ㅋㅋ','익명 221','1학년 누군지 아는 사람','↳익명 057','다들 진정해 일단 저 둘이 무슨 사이인지부터 알아야지','익명 265','이거 드라마 각이다','익명 208','선배가 먼저 아는 척했다는 얘기도 들었는데ㅋㅋ','↳익명 146','일단 팝콘 가져옴 🍿'];
+comments[0]=['익명 184','이거 혹시 그 사진 들고 다닌다는 1학년?','익명 092','그 선배가 걔 반에 드나든 다닌다는 얘기 들음ㅋㅋ','익명 311','뭐임 나만 몰라?','익명 221','뭔 사진인데','↳익명 057','증명사진이라던데 맞음?','↳익명 208','그걸 왜 들고 다님','익명 146','나도 복도에서 봄 폰케이스 뒤에 끼워놨던데','익명 311','헐 둘이 사궈??','↳익명 092','빼박이지','익명 173','라는 내용의 애니 추천좀','↳익명 184','진짜임 내가 직접 봄ㅋㅋ','익명 221','1학년 누군지 아는 사람','↳익명 057','다들 진정해 일단 저 둘이 무슨 사이인지부터 알아야지','익명 265','이거 드라마 각이다','익명 208','선배가 걔 찾고 다닌다는 얘기도 들었는데ㅋㅋ','↳익명 146','이런 사랑 아니면 하기도 싫다'];
 comments[1]=['익명 057','그 선배 맞음 옆에 있던 애 1학년 같던데','익명 221','둘이 엄청 자연스럽던데?','↳익명 092','친한 선후배인가','익명 184','나도 봄 계단 올라가면서 둘이 뭐라 뭐라 하던데ㅋㅋ','익명 311','그 선배 원래 1학년이랑 같이 다니는 스타일 아닌데','익명 146','혹시 아까 말한 사진 들고 다닌다는 애랑 같은 사람 아님?','↳익명 208','오 연결되네ㅋㅋㅋ','익명 092','아직 모름 더 알아보고 올게','↳익명 057','탐정단 모집ㄷ'];
-comments[2]=['익명 208','뭐냐 줴줴이야~','↳익명 311','아 진짜 누가 범위 좀 알려줘ㅠㅠ','익명 092','아 이 글 보고 나도 알았다 고맙다','익명 146','다 같이 망하면 공평하잖아','↳익명 057','티~원','익명 221','범위 3단원까지임 쌤이 아까 말함','↳익명 311','헉 진짜? 고마워 살았다','익명 184','계산기도 챙겨야 됨','익명 265','난 오늘 밤샘 각이다','익명 130','수행평가는 원래 전날에 해야 제맛','↳익명 311','그건 아님ㅠㅠ','익명 078','수학쌤 채점 빡세던데 화이팅'];
+comments[2]=['익명 208','ㅈㅈㅇㅇ~','↳익명 311','아 ㅈㅂ 누가 범위 좀 알려주셈ㅅㅂ','익명 092','아 이 글 보고 나도 알았다 고맙다ㅋ','익명 146','다 같이 망하면 공평하잖아','↳익명 057','티~원','익명 221','범위 3단원까지임 쌤이 아까 말함','↳익명 311','ㄹㅇ? ㄱㅅㄱㅅ 살았죠?','익명 184','계산기도 챙겨야 됨','익명 265','아 밤샘 각이네','익명 130','수행평가는 원래 전날에 해야 제맛','↳익명 311','응 아니야~','익명 078','수학 채점 빡세던데 ㅍㅇㅌ'];
 comments[3]=['익명 311','그거 나임ㅅㅂ','↳익명 208','아 살아있었네 ㄲ','익명 092','ㅅㅂㅋㅋㅋ','익명 184','ㅇㄱㅈㅉㅈㅇ?','익명 221','쓰러진 애가 일어나면서 줴줴이야 하는 거 상상됨','↳익명 311','다음엔 심판도 불러줘ㅋㅋㅋ','익명 057','체육쌤도 웃참 못 하고 돌아섬','익명 146','이거 올해 체육 명장면 ㅇㅈ?'];
-comments[4]=['익명 221','오늘 후식도 괜찮음 ㅇㅇ','↳익명 057','내일도 나오면 좋겠다','익명 146','후식 하나에 이렇게 행복해하는 것 좀 봐 귀여워','↳익명 208','오늘 디저트는 진짜 장원영임'];
-comments[5]=['익명 057','학생증에 적힌 이름 확인하고 교무실에 맡겨둘게','↳익명 146','고마워요ㅠㅠㅠㅠㅠㅠㅠㅠㅠ'];
-comments[6]=['익명 092','후드 뒤집어쓴 애 윤재결 형 아님?','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','니도 아는 사람 아님?','↳익명 221','엄 아뇨아뇨아뇨아뇨 나는 진짜 모름ㅋㅋ'];
-comments[7]=['익명 208','ㅋㅋㅋㅋㅋㅋㅋㅋ','익명 311','크림 치이이이즈 허니~','익명 092','L을 가져가~~~~','↳익명 184','아 나도 모르게 따라 부름'];
-comments[8]=['익명 092','나 다이아4인데 껴줌?','↳익명 265','ㅇㅇ 8시 ㄱ','익명 184','나는 에메랄드라 눈물남 다야 언제 찍누','익명 221','엄 ㅋㅋ 시험기간인데 롤 ㅇㅈㄹ','↳익명 265','시험은 내일의 내가 함'];
-comments[9]=['익명 208','ㄱㄱ 닉네임 뭐임','↳익명 130','카톡 아이디 적어주셈','익명 311','수행평가 해야 되는데 줴줴이야~','↳익명 057','수행은 배그가 우선이지ㅋㅋ'];
-comments[10]=['익명 316','다음 주에 한대~! 나도 기다리는 중이야 ㅎㅎ','↳익명 078','헉 진짜?? 감사합니다','익명 078','그럼 틴트도 사고 싶은데 추천해줄 수 있어?','↳익명 316','응응 좋아! 롬앤 쥬시 래스팅 틴트 진짜 예뻐~ 촉촉하게 발려서 학교 갈 때도 부담 없어 💕','↳익명 078','꺄 추천 고마오 🥹💕 바로 담을게!','↳익명 316','헤헷 세일 때 같이 사자~ 🥰','↳익명 047','난 급한대로 다이소꺼 써','익명 407','💄 틴트 꿀템 정보! 팔로우 후 댓글에 \'올영\' 남겨주시면, 숨겨진 꿀템 정보와 구매 링크를 DM으로 바로 전달해 드립니다. (비공개 계정은 DM 발송이 어려워요!)','↳익명 078','올영','↳익명 092','앜ㅋㅋㅋ 귀여워'];
+comments[4]=['익명 221','오늘 후식도 괜찮음 ㅇㅇ','↳익명 057','내일도 나오면 좋겠다','익명 146','후식 하나에 이렇게 행복해하는 것 좀 보솤ㅋ','↳익명 208','오늘 디저트 ㄹㅇ 장원영임'];
+comments[5]=['익명 057','학생증에 적힌 이름 확인하고 교무실에 맡겨둘게','↳익명 146','누군지 몰라도 고마워요ㅠㅠㅠㅠㅠㅠㅠㅠㅠ'];
+comments[6]=['익명 092','후드 뒤집어쓴 사람 윤재결 형 아님?','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','니도 아는 사람 아님?','↳익명 221','엄 아뇨아뇨아뇨아뇨 나는 진짜 모름ㅋㅋ'];
+comments[7]=['익명 208','ㅋㅋㅋㅋㅋㅋㅋㅋ','익명 311','크림 치이이이즈 허니~','익명 092','그만 좀 가져가셈ㅋㅋ ','↳익명 184','아 나도 모르게 따라 부름'];
+comments[8]=['익명 092','나 예티인데 껴줌?','↳익명 265','ㅇㅇ 8시 ㄱ','익명 184','나는 에메라 눈물남 다야 언제 찍누','익명 221','엄 ㅋㅋ 시험기간인데 롤 ㅇㅈㄹ','↳익명 265','ㄱㅊ 시험은 내일의 내가 함'];
+comments[9]=['익명 208','닉네임ㄱ','↳익명 130','카톡 아이디 적어주셈','익명 311','수행평가 해야 되는데 줴줴이야~','↳익명 057','수행은 배그가 우선이지ㅋㅋ'];
+comments[10]=['익명 316','다음 주에 한대~! 나도 기다리는 중이야 ㅎㅎ','↳익명 078','헉 진짜?? 압도적 감사','익명 078','그럼 틴트도 사고 싶은데 추천해줄 수 있어?','↳익명 316','응응 롬앤 쥬시 래스팅 틴트 진짜 예뻐~ 촉촉하게 발려서 학교 갈 때도 부담 없어 💕','↳익명 078','꺄 추천 고마오 🥹 바로 담을게!','↳익명 316','헤헷 세일 때 같이 사자~ 🥰','↳익명 047','난 급한대로 다이소꺼 쓰는즁','익명 407','💄 틴트 꿀템 정보! 팔로우 후 댓글에 \'올영\' 남겨주시면, 숨겨진 꿀템 정보와 구매 링크를 DM으로 바로 전달해 드립니다. (비공개 계정은 DM 발송이 어려워요!)','↳익명 078','올영','↳익명 092','겠냐곸ㅋㅋ'];
 const views={};
 POSTS.forEach(x=>{likeCount[x.i]=x.l;views[x.i]=x.v});
 const viewed=new Set();
@@ -450,9 +450,9 @@ function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];un
    사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
 const ALBUMS=[
  {n:'동물',d:'photos/animal/',f:['20180112_152049.jpg','20180922_110017_mh1589037294290.jpg','20190328_015720.jpg']},
- {n:'음식',d:'photos/food/',f:['20261009_145639.jpg','20240404_132735.jpg','20241221_171326.jpg','20250715_202122.jpg','20251022_134706.jpg']},
- {n:'포토',d:'photos/photo/',f:['20260823_180334.jpg','20241221_182204.jpg']},
- {n:'풍경',d:'photos/scenery/',f:['SNOW_20220405_032254_342.jpg','SNOW_20210929_015121_088.jpg','SNOW_20210929_020042_917.jpg','20240601_173724_601.jpg','20200925_160021_065.jpg','uri_mh1591093574311.jpg']}
+ {n:'음식',d:'photos/food/',f:['20261009_145639.jpg','20251022_134706.jpg','20250715_202122.jpg','20241221_171326.jpg','20240404_132735.jpg]},
+ {n:'포토',d:'photos/photo/',f:['wmdaudtkwl.png','20241221_182204.jpg','IMG_20261123_161629_353.jpg','20260823_180334.jpg']},
+ {n:'풍경',d:'photos/scenery/',f:['SNOW_20210929_015121_088.jpg','SNOW_20210929_020042_917.jpg','sdsdsdsd.jpg','20200925_160021_065.jpg','20181102_111429.jpg','20240601_173724_601.jpg']}
 ];
 let gList=[],gIdx=0,viewerOpen=false,gAlbum=null;
 function renderGallery(){
