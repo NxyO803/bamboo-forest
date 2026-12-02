@@ -449,7 +449,7 @@ function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];un
    방법 1) GH 에 깃허브 아이디(owner)와 저장소 이름(repo)을 적으면 path 폴더 안의 사진이 자동으로 나와요.
    방법 2) PHOTOS 에 파일 경로나 주소를 직접 적어도 돼요. 예) ['photos/1.jpg'] */
 const GH={owner:'',repo:'',path:'photos',branch:'main'};
-const PHOTOS=[];
+const PHOTOS=['photos/wmdaudtkwl.png','photos/IMG_20261123_161629_353.jpg','photos/IMG_20260212_175108_148.jpg','photos/20261009_145639.jpg','photos/20260930_115623.jpg'];
 let gList=[],gIdx=0,viewerOpen=false;
 function renderGallery(){let g=$('gGrid');g.innerHTML='';gList.forEach(function(src,i){let b=document.createElement('button');b.className='gp';b.setAttribute('aria-label','사진 '+(i+1)+' 크게 보기');let im=document.createElement('img');im.loading='lazy';im.alt='';im.src=src;im.onerror=function(){b.style.display='none'};b.appendChild(im);b.onclick=function(){openViewer(i)};g.appendChild(b)});$('gCount').textContent='사진 '+gList.length+'장';$('gEmpty').style.display=gList.length?'none':'block'}
 function loadGallery(){let list=PHOTOS.slice();
