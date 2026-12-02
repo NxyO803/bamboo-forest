@@ -99,7 +99,6 @@ svg{display:block}
 .bubble{max-width:78%;padding:9px 14px;border-radius:19px;font-size:16px;line-height:1.38;background:#e8e9ee;color:#111}
 .bubble.them{align-self:flex-start}
 .time{font-size:11px;color:#8a93a3;margin:6px 0 4px;text-align:center}
-.linkbubble{color:#3f78c4;text-decoration:underline;cursor:pointer}
 .mfoot{padding:8px 14px 38px;display:flex;gap:8px;align-items:center}
 .mfoot .plus{width:32px;height:32px;border-radius:50%;background:#e3e7ee;display:grid;place-items:center;color:#7a8497;font-size:20px;line-height:1}
 .mfoot .inp{flex:1;height:34px;border:1px solid #d5dbe5;border-radius:18px;padding:0 14px;display:flex;align-items:center;color:#9aa3b2;font-size:15px;background:#fff}
@@ -440,8 +439,8 @@ function toggleRep(b){let on=b.nextElementSibling.classList.toggle('open');b.tex
 function closePost(){$('detail').style.display='none';if(fromSearch){fromSearch=false;openSearch(lastQ);return}$('posts').style.display='block'}
 
 /* board: search */
-let hist=[];try{hist=JSON.parse(localStorage.getItem('sh')||'[]')}catch(e){}
-function saveHist(){try{localStorage.setItem('sh',JSON.stringify(hist))}catch(e){}}
+let hist=[];try{localStorage.removeItem('sh')}catch(e){}
+function saveHist(){}
 function renderHist(){let h=$('hist');h.innerHTML='';if(!hist.length){h.innerHTML='<span class="sub">아직 검색 기록이 없어요</span>';return}hist.forEach(q=>{let b=document.createElement('button');b.className='chip h';b.textContent=q;b.onclick=()=>doSearch(q);h.appendChild(b)})}
 function clearHist(){hist=[];saveHist();renderHist()}
 function openSearch(q){$('posts').style.display='none';$('detail').style.display='none';$('tabs').style.display='none';$('search').style.display='block';if(q)doSearch(q);else{$('sq').value='';showIdle()}}
@@ -466,7 +465,7 @@ function lateUnk2(){if(UNK.length>UNK_BASE+1)return;UNK.push('켁... ㅋ켁..');
 function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];unkTyping=true;syncTyping();
  setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;
   if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
-  if(unkDelivered<UNK.length)setTimeout(nextUnk,1800);if(unkDelivered===UNK_BASE)setTimeout(lateUnk,180000);if(unkDelivered===UNK_BASE+1)setTimeout(lateUnk2,60000)},Math.min(1600,600+m.length*45))}
+  if(unkDelivered<UNK.length)setTimeout(nextUnk,1800);if(unkDelivered===UNK_BASE)setTimeout(lateUnk,10000);if(unkDelivered===UNK_BASE+1)setTimeout(lateUnk2,10000)},Math.min(1600,600+m.length*45))}
 
 /* gallery : 앨범(폴더)별로 사진 보기 — 앨범 순서는 가나다 순
    사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
@@ -495,18 +494,38 @@ function vScale(){let v=$('viewer'),w=v.offsetWidth;return w?v.getBoundingClient
 function vPos(extra,anim){let t=$('vTrack');t.classList.toggle('anim',!!anim);t.style.transform='translateX('+(-gIdx*vW()+(extra||0))+'px)'}
 function vCount(){$('vCnt').textContent=(gIdx+1)+' / '+gList.length}
 function probeAlbums(){ALBUMS.forEach(function(al){al.f.slice().forEach(function(f){let im=new Image();im.onerror=function(){let k=al.f.indexOf(f);if(k>-1){al.f.splice(k,1);renderGallery()}};im.src=al.d+f})})}
-function showViewer(){let t=$('vTrack');t.innerHTML='';gList.forEach(function(src){let s=document.createElement('div');s.className='vslide';let im=document.createElement('img');im.alt='';im.draggable=false;im.src=src;s.appendChild(im);t.appendChild(s)});vPos(0,false);vCount()}
+function showViewer(){let t=$('vTrack');t.innerHTML='';gList.forEach(function(src){let s=document.createElement('div');s.className='vslide';let im=document.createElement('img');im.alt='';im.draggable=false;im.src=src;s.appendChild(im);t.appendChild(s)});vPos(0,false);vCount();if(window.resetZoom)resetZoom()}
 function openViewer(i){gIdx=i;viewerOpen=true;$('viewer').classList.add('open');showViewer();setUI()}
-function closeViewer(){viewerOpen=false;$('viewer').classList.remove('open');setUI()}
-(function(){let t=$('vTrack'),sx=null,dx=0,t0=0;
- function end(){if(sx===null)return;let th=vW()*.18,fast=Date.now()-t0<280&&Math.abs(dx)>30;
+function closeViewer(){if(window.resetZoom)resetZoom();viewerOpen=false;$('viewer').classList.remove('open');setUI()}
+(function(){let t=$('vTrack'),sx=null,sy=null,dx=0,t0=0,ps=new Map(),zs=1,zx=0,zy=0,pd=1,pz=1,lastTap=0,moved=0,panX=0,panY=0;
+ function img(){let s=t.children[gIdx];return s&&s.querySelector('img')}
+ function clamp(){let im=img();if(!im)return;let mx=Math.max(0,(im.offsetWidth*zs-vW())/2),my=Math.max(0,(im.offsetHeight*zs-$('viewer').offsetHeight)/2);zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy))}
+ function apply(anim){let im=img();if(!im)return;im.style.transition=anim?'transform .25s ease':'none';im.style.transform='translate('+zx+'px,'+zy+'px) scale('+zs+')'}
+ function zoomTo(ns,cx,cy,anim){ns=Math.min(5,Math.max(1,ns));let r=$('viewer').getBoundingClientRect(),k=vScale(),px=(cx-r.left-r.width/2)/k,py=(cy-r.top-r.height/2)/k;zx=px-(px-zx)*(ns/zs);zy=py-(py-zy)*(ns/zs);zs=ns;if(zs<=1.01){zs=1;zx=0;zy=0}clamp();apply(anim)}
+ window.resetZoom=function(){zs=1;zx=0;zy=0;ps.clear();sx=null;apply(false)};
+ function end(e){ps.delete(e.pointerId);
+  if(ps.size>0){if(zs>1){let p=ps.values().next().value;sx=p.x;sy=p.y;panX=zx;panY=zy}else sx=null;return}
+  if(zs<1.05&&zs!==1){zs=1;zx=0;zy=0;apply(true)}
+  if(sx===null)return;
+  let now=Date.now();
+  if(moved<8&&now-t0<300){if(now-lastTap<320){lastTap=0;if(zs>1)zoomTo(1,e.clientX,e.clientY,true);else zoomTo(2.5,e.clientX,e.clientY,true);sx=null;dx=0;return}lastTap=now}
+  if(zs>1){sx=null;dx=0;return}
+  let th=vW()*.18,fast=now-t0<280&&Math.abs(dx)>30;
   if((dx<-th||(fast&&dx<0))&&gIdx<gList.length-1)gIdx++;else if((dx>th||(fast&&dx>0))&&gIdx>0)gIdx--;
   sx=null;dx=0;vPos(0,true);vCount()}
- t.addEventListener('pointerdown',function(e){sx=e.clientX;dx=0;t0=Date.now();try{t.setPointerCapture(e.pointerId)}catch(x){}t.classList.remove('anim')});
- t.addEventListener('pointermove',function(e){if(sx===null)return;dx=(e.clientX-sx)/vScale();
+ t.addEventListener('pointerdown',function(e){ps.set(e.pointerId,{x:e.clientX,y:e.clientY});try{t.setPointerCapture(e.pointerId)}catch(x){}
+  if(ps.size===2){let a=[...ps.values()];pd=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;pz=zs;if(sx!==null){sx=null;dx=0;vPos(0,true)}return}
+  if(ps.size===1){sx=e.clientX;sy=e.clientY;dx=0;moved=0;t0=Date.now();panX=zx;panY=zy;t.classList.remove('anim')}});
+ t.addEventListener('pointermove',function(e){if(!ps.has(e.pointerId))return;ps.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ps.size>=2){let a=[...ps.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);zoomTo(pz*d/pd,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,false);return}
+  if(sx===null)return;
+  moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));
+  if(zs>1){let k=vScale();zx=panX+(e.clientX-sx)/k;zy=panY+(e.clientY-sy)/k;clamp();apply(false);return}
+  dx=(e.clientX-sx)/vScale();
   if((gIdx===0&&dx>0)||(gIdx===gList.length-1&&dx<0))dx*=.2;
   vPos(dx,false)});
- t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end)})();
+ t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
+ t.addEventListener('wheel',function(e){e.preventDefault();zoomTo(zs*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY,false)},{passive:false})})();
 renderGallery();probeAlbums();renderBadge();
 
 /* music */
