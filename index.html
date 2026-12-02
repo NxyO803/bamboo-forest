@@ -206,7 +206,7 @@ svg{display:block}
    <div class="nt"><div class="nrow"><b>메시지</b><span>지금</span></div><p>알림</p></div>
   </div>
   <div class="lbtn l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v4l-1.500 2v13a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V8L8 6z"/><path d="M12 11v3"/></svg></div>
-  <div class="lbtn r"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.500-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.800"/></svg></div>
+  <div class="lbtn r" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('gallery')},900)" style="cursor:pointer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.500-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.800"/></svg></div>
  </section>
 
  <!-- HOME -->
@@ -342,7 +342,7 @@ fit();addEventListener('resize',fit);
 function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home'&&!viewerOpen)}
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,2300)}
 const seen={msg:false,p0:false,p1:false};
-function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});let all=n===3,f=$('td-fin');f.classList.toggle('done',all);f.setAttribute('aria-checked',all?'true':'false');$('ntCnt').textContent=(n+(all?1:0))+'/4';checkAllDone()}
+function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/4';checkAllDone()}
 function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='messages'){seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
@@ -379,15 +379,15 @@ renderWx();
 /* board: posts, filter, likes, views */
 const POSTS=[
 {i:7,cat:'자유',m:'익명 173 · 자유게시판 · 3분 전',h:'L을 가져가~',p:'크림 치~즈 허니',l:14,v:97},
-{i:8,cat:'자유',m:'익명 265 · 자유게시판 · 9분 전',h:'학교 끝나고 롤 할 사람 ㄱㄱ',p:'솔랭 다이아 이상 ㄱㄱ 마이크는 필수 아님',l:7,v:64},
+{i:8,cat:'자유',m:'익명 265 · 자유게시판 · 9분 전',h:'학교 끝나고 롤 할 사람 ㄱㄱ',p:'솔랭 다이아 이상 ㄱㄱ 줴줴이야~ 티~원 엄 마이크는 필수 아님',l:7,v:64},
 {i:0,cat:'연애 인기',m:'익명 184 · 연애게시판 · 12분 전',h:'1학년 중에 2학년 선배 사진 들고 다니는 애',p:'오늘 복도에서 봤는데 그 선배 본인도 알고 있는 것 같던데ㅋㅋㅋ',l:48,v:302},
 {i:2,cat:'자유',m:'익명 311 · 자유게시판 · 27분 전',h:'내일 수학 수행평가 있는 거 지금 알았는데 아 줴줴이야~',p:'나 진짜 망했음 범위도 모름',l:19,v:154},
 {i:9,cat:'자유',m:'익명 130 · 자유게시판 · 33분 전',h:'배그 할 사람?',p:'오늘 밤 10시 스쿼드 한 자리 빔 ㅇㅇ',l:5,v:49},
 {i:3,cat:'자유',m:'익명 208 · 웃긴글 · 41분 전',h:'체육 시간에 공 맞고 쓰러진 애 보고 다들 티~원 외침ㅋㅋㅋ',p:'다시 생각해도 ㅈㄴ 웃기네 ㅋㅋㅋㅋ',l:27,v:190},
 {i:10,cat:'자유',m:'익명 078 · 자유게시판 · 52분 전',h:'올영 세일 언제야ㅠㅠ',p:'다음 세일 때 사려고 장바구니 담아놨는데 날짜를 모르겠어',l:21,v:133},
-{i:4,cat:'자유',m:'익명 057 · 자유게시판 · 1시간 전',h:'어제 급식 디저트 뭐임 맛있더라',p:'후식 때문에 점심시간 기다리는 사람 나야 나',l:8,v:88},
-{i:5,cat:'자유',m:'익명 146 · 분실물 · 1시간 전',h:'검은색 카드지갑 주운 사람 있어?',p:'학생증이랑 카드 들어있는데 본관 근처에서 잃어버림ㅠ',l:3,v:42},
-{i:6,cat:'목격담',m:'익명 221 · 목격담 · 2시간 전',h:'매점 앞에서 2학년 선배 둘 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀',l:5,v:61},
+{i:4,cat:'자유',m:'익명 057 · 자유게시판 · 1시간 12분 전',h:'어제 급식 디저트 뭐임 맛있더라',p:'후식 때문에 점심시간 기다리는 사람 나야 나',l:8,v:88},
+{i:5,cat:'자유',m:'익명 146 · 분실물 · 1시간 36분 전',h:'검은색 카드지갑 주운 사람 있어?',p:'학생증이랑 카드 들어있는데 본관 근처에서 잃어버림',l:3,v:42},
+{i:6,cat:'목격담',m:'익명 221 · 목격담 · 2시간 전',h:'매점 앞에서 2학년 남자애 둘이 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀',l:5,v:61},
 {i:1,cat:'목격담 인기',m:'익명 092 · 목격담 · 3시간 전',h:'아까 본관 계단에서 그 선배 봄',p:'옆에 1학년 여자애랑 같이 있던데? 둘이 아는 사이인가',l:31,v:211}
 ];
 const comments=[];
@@ -397,7 +397,7 @@ comments[2]=['익명 208','뭐냐 줴줴이야~','↳익명 311','아 진짜 누
 comments[3]=['익명 311','그거 나임','↳익명 208','아 살아있었네','익명 092','티원은 왜 부르는데 ㅅㅂㅋㅋㅋ','익명 184','누가 경기 시작 휘슬도 불어줌?','익명 221','쓰러진 애가 일어나면서 줴줴이야 하는 거 상상됨','↳익명 311','다음엔 심판도 불러줘ㅋㅋㅋ','익명 057','체육쌤도 웃참 못 하고 돌아섬','익명 146','이거 올해 체육 명장면 인정'];
 comments[4]=['익명 221','오늘 후식도 괜찮음 ㅇㅇ','↳익명 057','내일도 나오면 좋겠다','익명 146','후식 하나에 이렇게 행복해하는 것 좀 봐','↳익명 208','오늘 디저트는 진짜 장원영 디저트 인정ㅋㅋ'];
 comments[5]=['익명 057','학생증에 적힌 이름 확인하고 교무실에 맡겨둘게','↳익명 146','고마워요!'];
-comments[6]=['익명 092','후드 뒤집어쓴 애 윤재결 형 아님?','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','너도 아는 사람 아님?','↳익명 221','엄 아뇨아뇨아뇨아뇨 나는 진짜 모름ㅋㅋ'];
+comments[6]=['익명 092','후드 뒤집어쓴 애 윤재결 아님?','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','너도 아는 사람 아님?','↳익명 221','엄 아뇨아뇨아뇨아뇨 나는 진짜 모름ㅋㅋ'];
 comments[7]=['익명 208','ㅋㅋㅋㅋㅋㅋㅋㅋ','익명 311','크림 치이이이즈 허니~','익명 092','L을 가져가~~~~','↳익명 184','아 나도 모르게 따라 부름 ㅋㅋㅋ'];
 comments[8]=['익명 092','나 다이아4인데 껴줘도 됨?','↳익명 265','ㅇㅇ 되지 8시에 켤게','익명 184','티~원 줴줴이야~ 나는 에메랄드라 눈물남','익명 221','엄 ㅋㅋㅋㅋㅋ 시험기간인데 롤 하자고?','↳익명 265','시험은 내일의 내가 함'];
 comments[9]=['익명 208','나 ㄱㄱ 닉네임 뭐임','↳익명 130','카톡 아이디 적어주셈','익명 311','수행평가 해야 되는데 줴줴이야~','↳익명 057','수행은 배그가 우선이지ㅋㅋ'];
@@ -451,6 +451,7 @@ function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];un
 const ALBUMS=[
  {n:'동물',d:'photos/animal/',f:['20180112_152049.jpg','20180922_110017_mh1589037294290.jpg','20190328_015720.jpg']},
  {n:'음식',d:'photos/food/',f:['20261009_145639.jpg','20240404_132735.jpg','20241221_171326.jpg','20250715_202122.jpg','20251022_134706.jpg']},
+ {n:'포토',d:'photos/photo/',f:['20260823_180334.jpg','20241221_182204.jpg']},
  {n:'풍경',d:'photos/scenery/',f:['SNOW_20220405_032254_342.jpg','SNOW_20210929_015121_088.jpg','SNOW_20210929_020042_917.jpg','20240601_173724_601.jpg','20200925_160021_065.jpg','uri_mh1591093574311.jpg']}
 ];
 let gList=[],gIdx=0,viewerOpen=false,gAlbum=null;
