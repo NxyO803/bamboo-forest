@@ -142,6 +142,7 @@ svg{display:block}
 .music-body{text-align:center}
 .music-body .art{width:236px;height:236px;margin:6px auto 22px;border-radius:26px;background:linear-gradient(145deg,#c9d9ed,#f3dfe4);display:grid;place-items:center;box-shadow:0 14px 34px rgba(88,107,132,.25);position:relative;overflow:hidden}
 .art:before,.art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}.art:before{width:170px;height:170px;left:-45px;top:-40px}.art:after{width:120px;height:120px;right:-24px;bottom:-28px}
+.sb{position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;font-size:23px;line-height:1;z-index:2;pointer-events:none;will-change:transform}.sb span{display:block;animation:sbpop .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes sbpop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 .character{font-size:96px;z-index:1;filter:drop-shadow(0 7px 5px rgba(100,116,139,.2))}
 .music-body h1{font-size:23px;margin:0}.music-body .artist{font-size:15px;color:#5f6b7d;margin:5px 0 20px}
 .seek{padding:14px 4px 12px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.progress{height:8px;background:#d6dde8;border-radius:8px}.progress span{display:block;position:relative;width:0;height:100%;background:#7089ad;border-radius:8px}.progress span:after{content:"";position:absolute;right:-9px;top:-5px;width:18px;height:18px;border-radius:50%;background:#5f7ba3;box-shadow:0 1px 3px rgba(40,55,85,.3)}.seek.drag .progress span{transition:none}
@@ -175,9 +176,10 @@ svg{display:block}
 .wd.mu .wart{position:absolute;left:16px;top:16px;width:80px;height:80px;margin:0;font-size:38px}
 .wd.mu .song{margin-top:6px;padding-right:46px}.wd.mu .artist{padding-right:46px}
 .wd.mu .wplay{right:16px;top:39px;bottom:auto}
-.wd.mu .wtime{position:absolute;right:64px;top:14px;font-size:11.5px;color:#5c687b;font-weight:700;font-variant-numeric:tabular-nums}
-.wd.mu .wbar{position:absolute;left:100px;right:16px;bottom:16px;height:4px;border-radius:4px;background:rgba(80,100,135,.22);overflow:hidden}
+.wd.mu .wtime{position:absolute;left:100px;right:16px;bottom:11px;display:flex;justify-content:space-between;font-size:11px;color:#5c687b;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.wd.mu .wbar{position:absolute;left:100px;right:16px;bottom:28px;height:4px;border-radius:4px;background:rgba(80,100,135,.22);overflow:hidden}
 .wd.mu .wbar span{display:block;height:100%;width:0;background:#5f7ba3;border-radius:4px}
+.wspin{display:inline-block;animation:wspin 8s linear infinite;animation-play-state:paused}.wd.mu.playing .wspin{animation-play-state:running}@keyframes wspin{to{transform:rotate(360deg)}}
 .body.music-body{padding-left:8px;padding-right:8px}
 .vtrack{position:absolute;inset:0;display:flex;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .vtrack.anim{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
@@ -231,11 +233,11 @@ svg{display:block}
  <!-- HOME -->
  <section class="home" id="home">
   <div class="widgets">
-   <div class="wd mu" onclick="openScreen('music')">
+   <div class="wd mu playing" id="wMu" onclick="openScreen('music')">
     <div class="wl" id="wLbl">지금 재생 중</div>
-    <div class="wart" id="wArt">👑</div>
+    <div class="wart" id="wArt"><span class="wspin" id="wSpin">👑</span></div>
     <div class="song" id="wSong">기립 (GiiiRIP)</div><div class="artist" id="wArtist">BIGBANG (빅뱅)</div>
-    <div class="wtime" id="wTime"></div><div class="wbar"><span id="wBar"></span></div>
+    <div class="wtime"><span id="wTc">0:00</span><span id="wTt">--:--</span></div><div class="wbar"><span id="wBar"></span></div>
     <button class="wplay" id="wPlay" aria-label="재생/일시정지" onclick="event.stopPropagation();togglePlay()"></button>
    </div>
    <div class="wd nt">
@@ -325,7 +327,7 @@ svg{display:block}
  <section class="app-screen" id="music">
   <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>MUSIC</h2><div class="sub">돌고래밥💛</div></div></div>
   <div class="body music-body">
-   <div class="art"><div class="character" id="curArt">👑</div></div>
+   <div class="art" id="art"><div class="character" id="curArt">👑</div></div>
    <h1 id="curT">기립 (GiiiRIP)</h1><div class="artist" id="curA">BIGBANG (빅뱅)</div>
    <div class="seek" id="seek"><div class="progress"><span id="pBar"></span></div></div><div class="times"><span id="tCur">0:00</span><span id="tTot">--:--</span></div>
    <div class="controls">
@@ -564,21 +566,80 @@ const tracks=[{t:'기립 (GiiiRIP)',a:'BIGBANG (빅뱅)',e:'👑',d:165,u:'https
 const icon=n=>`<svg viewBox="0 0 24 24"><use href="#g-${n}"/></svg>`;
 function renderMusic(){let t=tracks[cur],ic=icon(playing?'pause':'play');
  $('curArt').textContent=t.e;$('curT').textContent=t.t;$('curA').textContent=t.a;
- $('wArt').textContent=t.e;$('wSong').textContent=t.t;$('wArtist').textContent=t.a;
- $('mainPlay').innerHTML=ic;$('wPlay').innerHTML=ic;drawTime();$('island').classList.toggle('playing',playing);$('wLbl').textContent=playing?'지금 재생 중':'일시정지';
+ $('wSpin').textContent=t.e;$('wMu').classList.toggle('playing',playing);$('wSong').textContent=t.t;$('wArtist').textContent=t.a;
+ $('mainPlay').innerHTML=ic;$('wPlay').innerHTML=ic;drawTime();$('island').classList.toggle('playing',playing);syncBalls();$('wLbl').textContent=playing?'지금 재생 중':'일시정지';
  let l=$('tracklist');l.innerHTML='';tracks.forEach((x,i)=>{let d=document.createElement('div');d.className='track'+(i===cur?' cur':'');d.onclick=()=>pickTrack(i);d.innerHTML='<div class="miniart"></div><div><b></b><small></small></div><button aria-label="유튜브에서 열기">•••</button>';d.querySelector('.miniart').textContent=x.e;d.querySelector('b').textContent=x.t;d.querySelector('small').textContent=x.a;d.querySelector('button').onclick=e=>openYT(e,i);l.appendChild(d)})}
 function togglePlay(){playing=!playing;renderMusic()}
 function pickTrack(i){cur=i;pos=0;playing=true;renderMusic()}
 function stepTrack(d){cur=(cur+d+tracks.length)%tracks.length;pos=0;playing=true;renderMusic()}
 function openYT(e,i){e.stopPropagation();window.open(tracks[i].u,'_blank','noopener')}
 function fmt(x){x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
-function drawTime(){let t=tracks[cur];$('tCur').textContent=fmt(pos);$('tTot').textContent=t.d?fmt(t.d):'--:--';let pc=t.d?(pos/t.d*100)+'%':'0';$('pBar').style.width=pc;$('wBar').style.width=pc;$('wTime').textContent=fmt(pos)+' / '+(t.d?fmt(t.d):'--:--')}
+function drawTime(){let t=tracks[cur];$('tCur').textContent=fmt(pos);$('tTot').textContent=t.d?fmt(t.d):'--:--';let pc=t.d?(pos/t.d*100)+'%':'0';$('pBar').style.width=pc;$('wBar').style.width=pc;$('wTc').textContent=fmt(pos);$('wTt').textContent=t.d?fmt(t.d):'--:--'}
 let seeking=false;
 (function(){let w=$('seek');function set(e){let r=$('pBar').parentNode.getBoundingClientRect(),t=tracks[cur];if(!t.d)return;pos=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*t.d);drawTime()}
  w.addEventListener('pointerdown',function(e){seeking=true;w.classList.add('drag');try{w.setPointerCapture(e.pointerId)}catch(x){}set(e)});
  w.addEventListener('pointermove',function(e){if(seeking)set(e)});
  ['pointerup','pointercancel'].forEach(function(n){w.addEventListener(n,function(){seeking=false;w.classList.remove('drag')})})})();
 setInterval(function(){let t=tracks[cur];if(!playing||!t.d||seeking)return;pos+=.1;if(pos>=t.d){stepTrack(1);return}drawTime()},100);
+/* music box: bouncing mini icons, pile on pause, haptics */
+const BX={n:12,r:14,pad:3,V:115,G:1600,R:50};
+let balls=[],lastCur=-1,lastPlaying=null,spawnT=null,lastHit=0,lastBuzz=0,lastTs=0;
+function boxEl(){return $('art')}
+function clearBalls(){clearTimeout(spawnT);spawnT=null;balls.forEach(function(b){b.el.remove()});balls=[]}
+function popBig(){try{$('curArt').animate([{transform:'scale(.6)',opacity:.3},{transform:'scale(1.06)',opacity:1},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}catch(e){}}
+function spawnBalls(){
+ spawnT=null;let box=boxEl(),W=box.clientWidth,H=box.clientHeight,r=BX.r,cx=W/2,cy=H/2,e=tracks[cur].e;
+ for(let i=0;i<BX.n;i++){
+  let x,y,ok,tries=0;
+  do{let a=Math.random()*6.283,d=BX.R+r+8+Math.random()*(Math.min(W,H)/2-BX.R-r-14);x=cx+Math.cos(a)*d;y=cy+Math.sin(a)*d;
+   ok=x>r+BX.pad&&x<W-r-BX.pad&&y>r+BX.pad&&y<H-r-BX.pad&&balls.every(function(b){return Math.hypot(b.x-x,b.y-y)>2*r+2});tries++}while(!ok&&tries<80);
+  let el=document.createElement('div');el.className='sb';el.innerHTML='<span style="animation-delay:'+(i*40)+'ms"></span>';el.firstChild.textContent=e;box.appendChild(el);
+  let a=Math.random()*6.283;balls.push({x:x,y:y,vx:Math.cos(a)*BX.V,vy:Math.sin(a)*BX.V,el:el});
+ }
+ draw();
+}
+function wakeBalls(){balls.forEach(function(b){let a=Math.random()*6.283;b.vx=Math.cos(a)*BX.V;b.vy=Math.sin(a)*BX.V-60})}
+function syncBalls(){
+ if(!$('art'))return;
+ if(cur!==lastCur){let first=lastCur===-1;lastCur=cur;lastPlaying=playing;clearBalls();if(!first)popBig();if(playing)spawnT=setTimeout(spawnBalls,first?0:450);return}
+ if(playing&&lastPlaying===false){if(balls.length)wakeBalls();else if(!spawnT)spawnT=setTimeout(spawnBalls,0)}
+ lastPlaying=playing;
+}
+function shakeBig(){try{$('curArt').animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(-4px,2px) rotate(-3deg)'},{transform:'translate(4px,-2px) rotate(3deg)'},{transform:'translate(-2px,1px) rotate(-1.5deg)'},{transform:'translate(0,0) rotate(0)'}],{duration:230,easing:'ease-out'})}catch(e){}}
+function hit(){
+ let n=performance.now();if(n-lastHit<70)return;lastHit=n;shakeBig();
+ if(n-lastBuzz>140&&navigator.vibrate){lastBuzz=n;try{navigator.vibrate(12)}catch(e){}}
+}
+function stepBalls(dt){
+ let box=boxEl(),W=box.clientWidth,H=box.clientHeight,r=BX.r,p=BX.pad,cx=W/2,cy=H/2,minC=BX.R+r,play=playing,E=play?1:.35;
+ balls.forEach(function(b){
+  if(!play)b.vy+=BX.G*dt;
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.x<r+p){b.x=r+p;if(b.vx<0)b.vx=-b.vx*(Math.abs(b.vx)<60?0:E)}
+  if(b.x>W-r-p){b.x=W-r-p;if(b.vx>0)b.vx=-b.vx*(Math.abs(b.vx)<60?0:E)}
+  if(b.y<r+p){b.y=r+p;if(b.vy<0)b.vy=-b.vy*(Math.abs(b.vy)<60?0:E)}
+  if(b.y>H-r-p){b.y=H-r-p;if(b.vy>0){b.vy=-b.vy*(b.vy<80?0:E)}if(!play)b.vx*=Math.pow(.02,dt)}
+  let dx=b.x-cx,dy=b.y-cy,d=Math.hypot(dx,dy)||.01;
+  if(d<minC){let nx=dx/d,ny=dy/d;b.x=cx+nx*minC;b.y=cy+ny*minC;let vn=b.vx*nx+b.vy*ny;
+   if(vn<0){let k=(1+(play?1:(-vn<80?0:.3)))*vn;b.vx-=k*nx;b.vy-=k*ny;if(play)hit();else if(Math.abs(nx)<.25){b.vx+=(Math.random()<.5?-1:1)*45}}}
+ });
+ for(let it=0;it<2;it++)for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+  let a=balls[i],c=balls[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy)||.01,m=2*r;
+  if(d<m){let nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;c.x+=nx*o;c.y+=ny*o;
+   let vn=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;
+   if(vn<0){let e=play?1:(-vn<80?0:.3),j2=-(1+e)*vn/2;a.vx-=j2*nx;a.vy-=j2*ny;c.vx+=j2*nx;c.vy+=j2*ny}}
+ }
+ if(play)balls.forEach(function(b){let s=Math.hypot(b.vx,b.vy)||1;b.vx*=BX.V/s;b.vy*=BX.V/s});
+ else balls.forEach(function(b){let f=Math.pow(.6,dt);b.vx*=f})
+}
+function draw(){balls.forEach(function(b){b.el.style.transform='translate('+(b.x-BX.r)+'px,'+(b.y-BX.r)+'px)'})}
+function loop(ts){
+ requestAnimationFrame(loop);
+ if(current!=='music'||document.hidden||!balls.length){lastTs=ts;return}
+ let dt=Math.min((ts-lastTs)/1000,1/30);lastTs=ts;if(dt<=0)return;
+ for(let i=0;i<4;i++)stepBalls(dt/4);draw();
+}
+requestAnimationFrame(loop);
 renderMusic();
 </script>
 </body>
