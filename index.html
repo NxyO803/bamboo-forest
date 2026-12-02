@@ -352,7 +352,7 @@ function islandTap(){if(!locked)openScreen('music')}
 (function(){let sy=null,lk=$('lock');lk.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});lk.addEventListener('touchend',e=>{if(sy!==null&&sy-e.changedTouches[0].clientY>50)unlock();sy=null})})();
 
 /* chat: 채이 메시지가 한 줄씩 도착 */
-const MSGS=['너 대나무숲 봤어??','아니 난 주위 애들한테만 말 했다구..ㅠ','그것보다 너 폰 뒤에 끼워둔 증사 말야','진짜 노태하 선배야?????','일단 이거부터 봐바',{link:true}];
+const MSGS=['너 대나무숲 봤어??','아니 난 주위 애들한테만 말 했다구..ㅠ','그것보다 너 폰 뒤에 끼워둔 증사 말야','진짜 노태하 선배야?????','이거 진짜냐구우!!!',{link:true}];
 let started=false,delivered=0,isTyping=false,bannerT=null;
 function nowLabel(){let d=new Date(),h=d.getHours();return '오늘 '+(h<12?'오전':'오후')+' '+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')}
 function toBottom(){['chatBody','unkBody'].forEach(function(id){let b=$(id);if(b)b.scrollTop=b.scrollHeight})}
@@ -388,15 +388,15 @@ const POSTS=[
 {i:1,cat:'자유',m:'익명 092 · 자유게시판 · 3시간 전',h:'아까 본관 계단에서 ㄴㅌㅎ 선배 봄',p:'옆에 여자애랑 붙어있던데 이 사람 연애함? 뭐임?',l:31,v:211}
 ];
 const comments=[];
-comments[0]=['익명 184','얼음얼음얼음얼음, 락스 20ml, 유한락스 10ml, 세제 2스푼 넣고 쉐잌쉐잌쉐이크~ 컵에 부어주면 맛있는 락스 온더락 완성!','익명 092','그 선배가 쉬는시간 마다 걔 반에 드나든다고 함','익명 311','그뭔씹 나만 몰라?','익명 221','뭔 사진','↳익명 057','증사라던대','↳익명 208','근데 ㄹㅇ 실물이랑 좀 다름','익명 146','나도 복도에서 봄 폰케이스 뒤에 끼워놨던데','익명 311','헐 둘이 진짜 사궈??','↳익명 092','이게 안 사귀는 거면 뭐임?','익명 173','라는 내용의 애니 추천좀','↳익명 184','다들 진정해 일단 저 둘이 진짜 무슨 사이인지부터 알아야지','익명 221','1학년 누군지 아는 사람','↳익명 057','ㅈㅇ','익명 265','또 나만 없지 나 빼고 다 세상이 핑크퐁이지 아주?','익명 208','그 사람 항상 걔 찾고 따라다닌다던ㅋㅋ','↳익명 146','이런 사랑 아니면 하기도 싫다'];
-comments[1]=['익명 057','ㅇㅇ','익명 221','아까 우리 반 찾아옴 ','↳익명 092','잘생김?','익명 184','나도 봄 둘이 뭐라 뭐라 속삭이던데ㅋㅋ','익명 311','그 선배 원래 1학년이랑 같이 다니는 스타일 아닌데','익명 146','며칠 전에 폰에 증사 들고 다닌다는 애랑 같음?','↳익명 208','ㅇㅇㅇ 맞는듯','익명 092','아직 모름 더 알아보고 올게','↳익명 057','나도 따라갔다 옴'];
+comments[0]=['익명 184','얼음얼음얼음얼음, 락스 20ml, 유한락스 10ml, 세제 2스푼 넣고 쉐잌쉐잌쉐이크~ 컵에 부어주면 맛있는 락스 온더락 완성!','익명 092','그 선배가 쉬는시간 마다 걔 반에 드나든다고 함','익명 311','그뭔씹 나만 몰라?','익명 221','뭔 사진','↳익명 057','증사라던대','↳익명 208','근데 ㄹㅇ 실물이랑 다름','익명 146','나도 복도에서 봄 폰케이스 뒤에 끼워놨던데','익명 311','헐 둘이 진짜 사궈??','↳익명 092','이게 안 사귀는 거면 뭐임?','익명 173','라는 내용의 애니 추천좀','↳익명 184','다들 진정해 일단 저 둘이 진짜 무슨 사이인지부터 알아야지','익명 221','1학년 누군지 아는 사람','↳익명 057','ㅈㅇ','익명 265','또 나만 없지 나 빼고 다 세상이 핑크퐁이지 아주?','익명 208','그 사람 항상 걔 찾고 따라다닌다던대ㅋㅋ','↳익명 146','이런 사랑 아니면 하기도 싫다'];
+comments[1]=['익명 057','ㅇㅇ','익명 221','아까 우리 반 찾아옴 ','↳익명 092','잘생김?','익명 184','나도 봄 둘이 뭐라 뭐라 속삭이던데ㅋㅋ','익명 311','ㅇㅈㄱ 선배랑 같이 다니잖아','익명 146','며칠 전에 폰에 증사 들고 다닌다는 애랑 같음?','↳익명 208','ㅇㅇㅇ 맞는듯','익명 092','아직 모름 더 알아보고 올게','↳익명 057','나도 따라갔다 옴'];
 comments[2]=['익명 208','어 잘 가고 멀리 안 나간다ㅋㅋ','↳익명 311','아 ㅈㅂ 누가 범위 좀 알려주셈ㅅㅂ 1학년임','익명 092','와 이 글 보고 다음주 수행 조질뻔 고맙다ㅋ','익명 146','다 같이 망하면 공평하잖아 한잔해','↳익명 057','티~원','익명 221','범위 3단원까지임 쌤이 아까 말함','↳익명 311','ㄹㅇ? ㄱㅅㄱㅅ 살았죠?','익명 184','계산기도 챙겨야 됨','익명 265','아 ㅈㄴ 하기싫다','익명 130','수행평가는 원래 전날에 해야 제맛','↳익명 311','응 아니야','익명 078','수학 채점 개빡세던데 ㅍㅇㅌ'];
 comments[3]=['익명 311','그거 나임ㅅㅂ','↳익명 208','ㅎㅇ?','익명 092','ㅅㅂㅋㅋㅋ','익명 184','점멸 안쓰고 뭐함ㅋ','익명 221','쓰러진 애가 일어나면서 ㅉ줴이야 했어야함','↳익명 311','ㅈㄴ 쉅 중인데 애들 다 터짐ㅋㅎㅋㅋㅎㅋ','익명 057','체육쌤도 웃참 못 하고 돌아섬ㅋㅋㅋㅋㅋㅋㅋㅋㅋ','익명 146','이거 올해 체육 명장면 ㅇㅈ?'];
 comments[4]=['익명 221','오늘 후식도 괜찮음 ㅇㅇ','↳익명 057','매점에 새로운거 들어온다던데','익명 146','너 좀 귀엽다. 내꺼할래요? 푸흡.','↳익명 208','오늘 디저트 ㄹㅇ 장원영임'];
 comments[5]=['익명 057','학생증에 적힌 이름 확인하고 교무실에 맡겨둘게','↳익명 146','평생 횡단보도 파란불만 걸리시길ㅠㅠㅠㅠㅠ'];
-comments[6]=['익명 092','후드 뒤집어쓴 사람 ㄴㅌㅎ 형 일듯','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','니도 아는 사람 아님?','↳익명 221','엄 아뇨아뇨아뇨아뇨 모름ㅋㅋ'];
+comments[6]=['익명 092','자유에 가야할게 여기 있누','익명 184','아는 사람은 다 아는 조합이네','↳익명 057','니도 아는 사람 아님?','↳익명 221','엄.. 아뇨아뇨아뇨아뇨 모름ㅋㅋ'];
 comments[7]=['익명 208','ㅋㅋㅋㅋㅋㅋㅋㅋ','익명 311','이거 복도에서 추다가 넘어져서 혀 씹음ㅅㅂ','익명 092','애를 가져가~','↳익명 184','아 나도 모르게 따라 부름'];
-comments[8]=['익명 092','예티인데 ㄴ상관?','↳익명 265','ㄱㅊ 담주 ㄱ','익명 184','요즘 누가 롤 함 ㅋㅋ 발로 ㄱ','익명 221','엄 ㅋㅋ 시험기간인데 롤 ㅇㅈㄹ','↳익명 265','ㄱㅊ 짜피 해도 같음'];
+comments[8]=['익명 092','예티인데 ㄴ상관?','↳익명 265','ㅇ 담주 ㄲ','익명 184','요즘 누가 롤 함 ㅋㅋ 발로 ㄱ','익명 221','엄 ㅋㅋ 시험기간인데 롤 ㅇㅈㄹ','↳익명 265','ㄱㅊ 짜피 해도 같음'];
 comments[9]=['익명 208','닉ㄱ','↳익명 130','ㄷㅋ ㅊㅊ','익명 311','수행평가 해야 되는데 줴줴이야~','↳익명 184','발로 ㄱㄱ?'];
 comments[10]=['익명 316','다음 주에 한대~! 나도 기다리는 중이야 ㅎㅎ','↳익명 078','압도적 감사','익명 078','그럼 틴트도 사고 싶은데 추천해줄 수 있어?','↳익명 316','웅웅 롬앤 쥬시 래스팅 틴트 진짜 예뻐~ 촉촉하게 발려서 학교 갈 때도 부담 없어 💕','↳익명 078','추천 고마오 🥹 바로 담을게!','↳익명 316','세일 때 같이 사자 🥰','↳익명 047','난 급한대로 다이소꺼 쓰는즁','익명 407','💄 틴트 꿀템 정보! 팔로우 후 댓글에 \'올영\' 남겨주시면, 숨겨진 꿀템 정보와 구매 링크를 DM으로 바로 전달해 드립니다. (비공개 계정은 DM 발송이 어려워요!)','↳익명 078','올영','↳익명 092','여기서 이러시면 안됩니다'];
 const views={};
@@ -440,7 +440,7 @@ function checkAllDone(){if(!todoDone&&seen.msg&&seen.p0&&seen.p1){todoDone=true;
 let chatUnread=1;
 function renderBadge(){let n=unkBadge+chatUnread,b=$('badge');b.textContent=n;b.style.display=n?'grid':'none';$('udot').style.display=unkBadge?'block':'none';$('cdot').style.display=chatUnread?'block':'none'}
 function startUnknown(){if(unkStarted)return;unkStarted=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));setTimeout(nextUnk,900)}
-function lateUnk(){if(UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참을거야!!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
+function lateUnk(){if(UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참는다?!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
 function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];unkTyping=true;syncTyping();
  setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;
   if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
