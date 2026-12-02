@@ -15,9 +15,9 @@ svg{display:block}
 
 /* ---------- phone frame (iPhone 15 : 393 x 852) ---------- */
 .phone{position:absolute;left:50%;top:50%;width:393px;height:852px;transform:translate(-50%,-50%) scale(var(--s,1));border-radius:56px;overflow:hidden;isolation:isolate;background:#8fa4c2;box-shadow:0 0 0 9px #1b1c20,0 0 0 11px #4a4d55,0 40px 90px rgba(55,70,100,.38)}
-.wallpaper{position:absolute;inset:0;z-index:0;transform:scale(1.07);transition:transform 2.2s cubic-bezier(.22,.61,.36,1);background:radial-gradient(ellipse at 15% 18%,#f8d9d6 0,transparent 40%),radial-gradient(ellipse at 82% 44%,#a9c3df 0,transparent 46%),linear-gradient(135deg,#829ab8,#d8dce7 48%,#e9c9ce)}
+.wallpaper{position:absolute;inset:0;z-index:0;transform:scale(1.07);transition:transform .9s cubic-bezier(.22,.61,.36,1);background:radial-gradient(ellipse at 15% 18%,#f8d9d6 0,transparent 40%),radial-gradient(ellipse at 82% 44%,#a9c3df 0,transparent 46%),linear-gradient(135deg,#829ab8,#d8dce7 48%,#e9c9ce)}
 .unlocked .wallpaper{transform:scale(1)}
-.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,30,50,.30),rgba(20,30,50,.06) 42%,rgba(20,30,50,.34));transition:opacity 2s ease;pointer-events:none}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,30,50,.30),rgba(20,30,50,.06) 42%,rgba(20,30,50,.34));transition:opacity .8s ease;pointer-events:none}
 .unlocked .shade{opacity:.4}
 
 /* status bar + island + indicator */
@@ -38,7 +38,7 @@ svg{display:block}
 .ui-dark .indicator i{background:#111}
 
 /* ---------- lock screen ---------- */
-.lock{position:absolute;inset:0;z-index:20;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(30,45,70,.28);transition:opacity 1.4s cubic-bezier(.22,.61,.36,1),transform 1.7s cubic-bezier(.22,.61,.36,1),filter 1.3s ease}
+.lock{position:absolute;inset:0;z-index:20;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(30,45,70,.28);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),filter .5s ease}
 .lock.gone{opacity:0;transform:translateY(-26px) scale(1.04);filter:blur(10px);pointer-events:none}
 .lock .ldate{position:absolute;top:80px;left:0;right:0;font-size:20px;font-weight:600;opacity:.92}
 .lock .lclock{position:absolute;top:102px;left:0;right:0;font-size:98px;line-height:1.1;font-weight:600;letter-spacing:-3px;opacity:.94}
@@ -56,7 +56,7 @@ svg{display:block}
 .ico.bam{background:linear-gradient(#a8e3c0,#4fb487)}
 
 /* ---------- home ---------- */
-.home{position:absolute;inset:0;z-index:5;padding:78px 26px 0;opacity:0;transform:scale(1.12);filter:blur(8px);pointer-events:none;transition:opacity 1.7s .35s cubic-bezier(.22,.61,.36,1),transform 2s .2s cubic-bezier(.22,.61,.36,1),filter 1.6s .3s ease}
+.home{position:absolute;inset:0;z-index:5;padding:78px 26px 0;opacity:0;transform:scale(1.12);filter:blur(8px);pointer-events:none;transition:opacity .6s .05s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1),filter .55s ease}
 .home.on{opacity:1;transform:none;filter:none;pointer-events:auto}
 .widgets{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .wd{height:158px;border-radius:24px;padding:14px 15px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(50,65,95,.16)}
@@ -208,12 +208,12 @@ svg{display:block}
  <section class="lock" id="lock" onclick="unlock()">
   <div class="ldate" id="lockDate">12월 2일 수요일</div>
   <div class="lclock" id="lockClock">10:12</div>
-  <div class="notif" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('messages')},900)">
+  <div class="notif" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('messages')},450)">
    <span class="ico sm msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span>
    <div class="nt"><div class="nrow"><b>메시지</b><span>지금</span></div></div>
   </div>
   <div class="lbtn l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v4l-1.500 2v13a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V8L8 6z"/><path d="M12 11v3"/></svg></div>
-  <div class="lbtn r" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('gallery')},900)" style="cursor:pointer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.500-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.800"/></svg></div>
+  <div class="lbtn r" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('gallery')},450)" style="cursor:pointer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.500-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.800"/></svg></div>
  </section>
 
  <!-- HOME -->
@@ -260,7 +260,7 @@ svg{display:block}
  <section class="app-screen" id="msglist">
   <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>메시지</h2></div></div>
   <div class="body"><div class="panel" style="padding:4px 16px">
-   <div class="mrow" onclick="openScreen('messages',true)"><div class="avatar sm">채</div><div class="mt"><b>채이</b><span id="prevC"></span></div></div>
+   <div class="mrow" onclick="openScreen('messages',true)"><div class="avatar sm">채</div><div class="mt"><b>채이</b><span id="prevC"></span></div><i class="udot" id="cdot"></i></div>
    <div class="mrow" onclick="openScreen('unk')"><div class="avatar sm g"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="mt"><b>010-XXXX-0803</b><span id="prevU"></span></div><i class="udot" id="udot"></i></div>
   </div></div>
  </section>
@@ -340,10 +340,10 @@ fit();addEventListener('resize',fit);
 
 /* navigation */
 function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home'&&!viewerOpen)}
-function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,2300)}
+function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,1100)}
 const seen={msg:false,p0:false,p1:false};
 function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/4';checkAllDone()}
-function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
+function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
 function goBack(){if(current==='gallery'&&gAlbum!==null){gAlbum=null;renderGallery();return}if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
@@ -365,7 +365,7 @@ function bannerTap(){hideBanner();openScreen(bannerTarget,true)}
 function startDelivery(){if(started||locked)return;started=true;setTimeout(nextMsg,700)}
 (function(){let l=$('chatlist'),t=document.createElement('div');t.className='time';t.textContent=nowLabel();let b=document.createElement('div');b.className='bubble them';b.textContent='야야야';l.insertBefore(t,$('typing'));l.insertBefore(b,$('typing'));$('prevC').textContent='야야야'})();
 function nextMsg(){if(delivered>=MSGS.length)return;let m=MSGS[delivered],len=typeof m==='object'?8:m.length;isTyping=true;syncTyping();
- setTimeout(function(){isTyping=false;addBubble(m);delivered++;if(delivered>=MSGS.length&&current==='messages')seen.msg=true;if(current==='messages')syncTyping();else showBanner(typeof m==='object'?'우리학교 대나무숲 링크':m);if(delivered<MSGS.length)setTimeout(nextMsg,current==='messages'?650:1700)},Math.min(1500,550+len*40))}
+ setTimeout(function(){isTyping=false;addBubble(m);delivered++;if(current!=='messages'){chatUnread++;renderBadge()}if(delivered>=MSGS.length&&current==='messages')seen.msg=true;if(current==='messages')syncTyping();else showBanner(typeof m==='object'?'우리학교 대나무숲 링크':m);if(delivered<MSGS.length)setTimeout(nextMsg,current==='messages'?650:1700)},Math.min(1500,550+len*40))}
 
 /* clock / date */
 const DOW=['일','월','화','수','목','금','토'];
@@ -437,9 +437,10 @@ const UNK_NUM='010-XXXX-0803',UNK=['자기 뭐해','얼른 나랑 대화하러 �
 const UNK_BASE=UNK.length;
 let unkStarted=false,unkDelivered=0,unkTyping=false,unkBadge=0,todoDone=false;
 function checkAllDone(){if(!todoDone&&seen.msg&&seen.p0&&seen.p1){todoDone=true;setTimeout(startUnknown,400)}}
-function renderBadge(){let b=$('badge');b.textContent=unkBadge;b.style.display=unkBadge?'grid':'none';$('udot').style.display=unkBadge?'block':'none'}
+let chatUnread=1;
+function renderBadge(){let n=unkBadge+chatUnread,b=$('badge');b.textContent=n;b.style.display=n?'grid':'none';$('udot').style.display=unkBadge?'block':'none';$('cdot').style.display=chatUnread?'block':'none'}
 function startUnknown(){if(unkStarted)return;unkStarted=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));setTimeout(nextUnk,900)}
-function lateUnk(){if(unkBadge<=0||UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참을거야!!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
+function lateUnk(){if(UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참을거야!!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
 function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];unkTyping=true;syncTyping();
  setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;
   if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
@@ -471,6 +472,7 @@ function vW(){return $('viewer').offsetWidth||393}
 function vScale(){let v=$('viewer'),w=v.offsetWidth;return w?v.getBoundingClientRect().width/w:1}
 function vPos(extra,anim){let t=$('vTrack');t.classList.toggle('anim',!!anim);t.style.transform='translateX('+(-gIdx*vW()+(extra||0))+'px)'}
 function vCount(){$('vCnt').textContent=(gIdx+1)+' / '+gList.length}
+function probeAlbums(){ALBUMS.forEach(function(al){al.f.slice().forEach(function(f){let im=new Image();im.onerror=function(){let k=al.f.indexOf(f);if(k>-1){al.f.splice(k,1);renderGallery()}};im.src=al.d+f})})}
 function showViewer(){let t=$('vTrack');t.innerHTML='';gList.forEach(function(src){let s=document.createElement('div');s.className='vslide';let im=document.createElement('img');im.alt='';im.draggable=false;im.src=src;s.appendChild(im);t.appendChild(s)});vPos(0,false);vCount()}
 function openViewer(i){gIdx=i;viewerOpen=true;$('viewer').classList.add('open');showViewer();setUI()}
 function closeViewer(){viewerOpen=false;$('viewer').classList.remove('open');setUI()}
@@ -483,7 +485,7 @@ function closeViewer(){viewerOpen=false;$('viewer').classList.remove('open');set
   if((gIdx===0&&dx>0)||(gIdx===gList.length-1&&dx<0))dx*=.2;
   vPos(dx,false)});
  t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end)})();
-renderGallery();
+renderGallery();probeAlbums();renderBadge();
 
 /* music */
 const tracks=[{t:'기립 (GiiiRIP)',a:'BIGBANG (빅뱅)',e:'👑',d:165,u:'https://youtu.be/4EFxXjiWDOM'},{t:'Wonderful',a:'BIGBANG (빅뱅)',e:'🐯',d:210,u:'https://youtu.be/0AeO9WUWbcA'},{t:'Ruin My Life',a:'BOYNEXTDOOR',e:'🐱',d:185,u:'https://youtu.be/vdK2_lGFtog'},{t:'CRUMBS',a:'IVE(아이브)',e:'🐰',d:201,u:'https://youtu.be/Q9DcCRjkf1Y'},{t:'FIRESTARTER',a:'K/DA',e:'🔥',d:187,u:'https://youtu.be/Mmw-PpWhKFg'}];
