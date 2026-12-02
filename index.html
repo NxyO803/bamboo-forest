@@ -203,7 +203,7 @@ svg{display:block}
   <div class="lwx" id="lockWx">☁️ 흐림 3°</div>
   <div class="notif" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('messages')},900)">
    <span class="ico sm msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span>
-   <div class="nt"><div class="nrow"><b>메시지</b><span>지금</span></div><p>알림</p></div>
+   <div class="nt"><div class="nrow"><b>메시지</b><span>지금</span></div></div>
   </div>
   <div class="lbtn l"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v4l-1.500 2v13a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V8L8 6z"/><path d="M12 11v3"/></svg></div>
   <div class="lbtn r" onclick="event.stopPropagation();unlock(true);setTimeout(function(){openScreen('gallery')},900)" style="cursor:pointer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.500-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.800"/></svg></div>
@@ -219,7 +219,7 @@ svg{display:block}
     <div class="hl" id="wxHL">최고 14° · 최저 3°</div>
    </div>
    <div class="wd mu" onclick="openScreen('music')">
-    <div class="wl">최근 재생</div>
+    <div class="wl" id="wLbl">지금 재생 중</div>
     <div class="wart" id="wArt">👑</div>
     <div class="song" id="wSong">기립 (GiiiRIP)</div><div class="artist" id="wArtist">BIGBANG (빅뱅)</div>
     <button class="wplay" id="wPlay" aria-label="재생/일시정지" onclick="event.stopPropagation();togglePlay()"></button>
@@ -230,7 +230,7 @@ svg{display:block}
     <ul class="todo">
      <li id="td-msg" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>메시지 확인</span></li>
      <li id="td-p0" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>대나무숲 내 얘기 올라왔나 찾기</span></li>
-     <li id="td-p1" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>본관 계단 목격담 게시글 찾기</span></li>
+     <li id="td-p1" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>본관 계단 게시글 찾기</span></li>
      <li id="td-fin" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>설채이 가만 안 둬 (매점 쏘게 하기)</span></li>
     </ul>
    </div>
@@ -245,7 +245,7 @@ svg{display:block}
 
  <!-- MESSAGES -->
  <section class="app-screen" id="messages">
-  <div class="mhead"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div class="mid"><div class="avatar">설</div><div class="nm">설채이</div></div></div>
+  <div class="mhead"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div class="mid"><div class="avatar">채</div><div class="nm">채이</div></div></div>
   <div class="body" id="chatBody">
    <div class="chatlist" id="chatlist">
     <div class="bubble them typing" id="typing"><i></i><i></i><i></i></div>
@@ -273,7 +273,7 @@ svg{display:block}
   <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>우리학교 대나무숲 🌿</h2><div class="sub">익명으로 이야기하는 우리들의 공간</div></div><button class="back" style="margin-left:auto" aria-label="검색" onclick="openSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div>
   <div class="body">
   <div class="panel">
-   <div class="tabs" id="tabs"><button class="tab on" onclick="filterPosts('전체',this)">전체</button><button class="tab" onclick="filterPosts('인기',this)">인기</button><button class="tab" onclick="filterPosts('자유',this)">자유</button><button class="tab" onclick="filterPosts('연애',this)">연애</button><button class="tab" onclick="filterPosts('목격담',this)">목격담</button><button class="tab" onclick="filterPosts('좋아요',this)">좋아요</button></div>
+   <div class="tabs" id="tabs"><button class="tab on" onclick="filterPosts('전체',this)">전체</button><button class="tab" onclick="filterPosts('인기',this)">인기</button><button class="tab" onclick="filterPosts('자유',this)">자유</button><button class="tab" onclick="filterPosts('연애',this)">연애</button><button class="tab" onclick="filterPosts('좋아요',this)">좋아요</button></div>
    <div id="posts">
     <div class="empty" id="empty" style="display:none">좋아요한 게시글이 아직 없어요</div>
    </div>
@@ -322,7 +322,7 @@ svg{display:block}
 
  <div class="banner" id="banner" onclick="bannerTap()">
   <span class="ico sm msg"><svg viewBox="0 0 60 60"><use href="#g-msg"/></svg></span>
-  <div class="nt"><div class="nrow"><b id="bnName">설채이</b><span>지금</span></div><p id="bnText"></p></div>
+  <div class="nt"><div class="nrow"><b id="bnName">채이</b><span>지금</span></div><p id="bnText"></p></div>
  </div>
 
  <div class="indicator" id="indicator" onclick="homeBar()"><i></i></div>
@@ -343,7 +343,7 @@ function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,2300)}
 const seen={msg:false,p0:false,p1:false};
 function renderTodo(){let n=0;[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/4';checkAllDone()}
-function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='messages'){seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
+function openScreen(id,force){if(locked)return;if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
 function goBack(){if(current==='gallery'&&gAlbum!==null){gAlbum=null;renderGallery();return}if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
@@ -352,17 +352,18 @@ function islandTap(){if(!locked)openScreen('music')}
 (function(){let sy=null,lk=$('lock');lk.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});lk.addEventListener('touchend',e=>{if(sy!==null&&sy-e.changedTouches[0].clientY>50)unlock();sy=null})})();
 
 /* chat: 채이 메시지가 한 줄씩 도착 */
-const MSGS=['야야야','너 대나무숲 봤어??','아니 나 진짜 별 말 안했다구ㅠ','근데 너 폰 뒤에 끼워둔 사진 말야','진짜 노태하 선배야?????','일단 이거 들어가 봐',{link:true}];
+const MSGS=['너 대나무숲 봤어??','아니 나 진짜 별 말 안했다구ㅠ','근데 너 폰 뒤에 끼워둔 사진 말야','진짜 노태하 선배야?????','일단 이거 들어가 봐',{link:true}];
 let started=false,delivered=0,isTyping=false,bannerT=null;
 function nowLabel(){let d=new Date(),h=d.getHours();return '오늘 '+(h<12?'오전':'오후')+' '+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')}
 function toBottom(){['chatBody','unkBody'].forEach(function(id){let b=$(id);if(b)b.scrollTop=b.scrollHeight})}
 function syncTyping(){$('typing').style.display=(isTyping&&current==='messages'&&!locked)?'flex':'none';$('typingU').style.display=(unkTyping&&current==='unk')?'flex':'none';toBottom()}
 function addBubble(m){let el=document.createElement('div');if(typeof m==='object'){el.className='bubble them lc in';el.onclick=function(){openScreen('board')};el.innerHTML='<div class="lcimg"><span class="ico bam"><svg viewBox="0 0 60 60"><use href="#g-bam"/></svg></span></div><div class="lct"><b>우리학교 대나무숲</b><small>익명으로 이야기하는 우리들의 공간</small></div>'}else{el.className='bubble them in';el.textContent=m}$('chatlist').insertBefore(el,$('typing'));$('prevC').textContent=typeof m==='object'?'우리학교 대나무숲 링크':m;toBottom()}
 let bannerTarget='messages';
-function showBanner(text,name,target){$('bnName').textContent=name||'채이';bannerTarget=target||'messages';$('bnText').textContent=text;$('banner').classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(hideBanner,4200)}
+function showBanner(text,name,target){$('bnName').textContent=name||'채이';bannerTarget=target||'messages';$('bnText').textContent='메시지';$('banner').classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(hideBanner,4200)}
 function hideBanner(){$('banner').classList.remove('on')}
 function bannerTap(){hideBanner();openScreen(bannerTarget,true)}
-function startDelivery(){if(started||locked)return;started=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('chatlist').insertBefore(t,$('typing'));setTimeout(nextMsg,700)}
+function startDelivery(){if(started||locked)return;started=true;setTimeout(nextMsg,700)}
+(function(){let l=$('chatlist'),t=document.createElement('div');t.className='time';t.textContent=nowLabel();let b=document.createElement('div');b.className='bubble them';b.textContent='야야야';l.insertBefore(t,$('typing'));l.insertBefore(b,$('typing'));$('prevC').textContent='야야야'})();
 function nextMsg(){if(delivered>=MSGS.length)return;let m=MSGS[delivered],len=typeof m==='object'?8:m.length;isTyping=true;syncTyping();
  setTimeout(function(){isTyping=false;addBubble(m);delivered++;if(current==='messages')syncTyping();else showBanner(typeof m==='object'?'우리학교 대나무숲 링크':m);if(delivered<MSGS.length)setTimeout(nextMsg,current==='messages'?650:1700)},Math.min(1500,550+len*40))}
 
@@ -380,15 +381,15 @@ renderWx();
 const POSTS=[
 {i:7,cat:'자유',m:'익명 173 · 자유게시판 · 3분 전',h:'L을 가져가~',p:'크림 치~즈 허니',l:14,v:97},
 {i:8,cat:'자유',m:'익명 265 · 자유게시판 · 9분 전',h:'학교 끝나고 롤 ㄱ?',p:'솔랭 다야 이상 ㄱㄱ 마이크 필수ㄴ',l:7,v:64},
-{i:0,cat:'연애 인기',m:'익명 184 · 연애게시판 · 12분 전',h:'1학년 중에 2학년 선배 사진 들고 다니는 애',p:'오늘 복도에서 봤는데 ㄹㅇ 둘이 사귀는 거 같던데ㅋㅋㅋ',l:48,v:302},
+{i:0,cat:'연애',m:'익명 184 · 연애게시판 · 12분 전',h:'1학년 중에 2학년 선배 사진 들고 다니는 애',p:'오늘 복도에서 봤는데 ㄹㅇ 둘이 사귀는 거 같던데ㅋㅋㅋ',l:48,v:302},
 {i:2,cat:'자유',m:'익명 311 · 자유게시판 · 27분 전',h:'아 줴줴이야~',p:'내일 수학 수행평가 있는 거 지금 앎ㅋ 범위도 모름',l:19,v:154},
 {i:9,cat:'자유',m:'익명 130 · 자유게시판 · 33분 전',h:'배그 할 사람?',p:'오늘 밤 10시 스쿼드 한 자리 빔 ㅇㅇ',l:5,v:49},
 {i:3,cat:'자유',m:'익명 208 · 웃긴글 · 41분 전',h:'체육 시간에 공 맞고 쓰러진 애 보고 다들 티~원 외침ㅋㅋㅋ',p:'타이밍이 ㅈ 대네 ㅋㅋㅋㅋ',l:27,v:190},
 {i:10,cat:'자유',m:'익명 078 · 자유게시판 · 52분 전',h:'올영 세일 언제야ㅠㅠ',p:'다음 세일 때 사려고 장바구니 담아놨는데 날짜를 모르겠어 알려줄 천사님 계세야?',l:21,v:133},
 {i:4,cat:'자유',m:'익명 057 · 자유게시판 · 1시간 12분 전',h:'어제 급식 디저트 뭐임? 개야르하던데',p:'후식 때문에 점심시간 기다리는 사람 나야 나~',l:8,v:88},
 {i:5,cat:'자유',m:'익명 146 · 분실물 · 1시간 36분 전',h:'검은색 카드지갑 주운 사람 있어?',p:'학생증이랑 카드 들어있는데 본관 근처에서 잃어버림 젭알ㅠㅠ',l:3,v:42},
-{i:6,cat:'목격담',m:'익명 221 · 목격담 · 2시간 전',h:'매점 앞에서 2학년 선배 둘 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀 혹시 소문의 주인공들이심?',l:5,v:61},
-{i:1,cat:'목격담 인기',m:'익명 092 · 목격담 · 3시간 전',h:'아까 본관 계단에서 그 선배 봄',p:'옆에 1학년 여자애랑 같이 있던데? 둘이 아는 사이인가',l:31,v:211}
+{i:6,cat:'자유',m:'익명 221 · 자유게시판 · 2시간 전',h:'매점 앞에서 2학년 선배 둘 있던데',p:'한 명은 키 엄청 크고 한 명은 후드 뒤집어씀 혹시 소문의 주인공들이심?',l:5,v:61},
+{i:1,cat:'자유',m:'익명 092 · 자유게시판 · 3시간 전',h:'아까 본관 계단에서 그 선배 봄',p:'옆에 1학년 여자애랑 같이 있던데? 둘이 아는 사이인가',l:31,v:211}
 ];
 const comments=[];
 comments[0]=['익명 184','이거 혹시 그 사진 들고 다닌다는 1학년?','익명 092','그 선배가 걔 반에 드나든 다닌다는 얘기 들음ㅋㅋ','익명 311','뭐임 나만 몰라?','익명 221','뭔 사진인데','↳익명 057','증명사진이라던데 맞음?','↳익명 208','그걸 왜 들고 다님','익명 146','나도 복도에서 봄 폰케이스 뒤에 끼워놨던데','익명 311','헐 둘이 사궈??','↳익명 092','빼박이지','익명 173','라는 내용의 애니 추천좀','↳익명 184','진짜임 내가 직접 봄ㅋㅋ','익명 221','1학년 누군지 아는 사람','↳익명 057','다들 진정해 일단 저 둘이 무슨 사이인지부터 알아야지','익명 265','이거 드라마 각이다','익명 208','선배가 걔 찾고 다닌다는 얘기도 들었는데ㅋㅋ','↳익명 146','이런 사랑 아니면 하기도 싫다'];
@@ -408,7 +409,7 @@ const viewed=new Set();
 function postHTML(x){return `<article class="post" data-cat="${x.cat}" data-i="${x.i}" onclick="openPost(${x.i})"><div class="meta">${x.m}</div><h3>${x.h}</h3><p>${x.p}</p><div class="postfoot"><button class="heart" data-heart="${x.i}" onclick="toggleLike(event,${x.i})" aria-label="좋아요"><span class="hi">♡</span><span class="hn">${x.l}</span></button>　 댓글 ${comments[x.i].length/2}　 조회 <span class="vn" data-v="${x.i}">${x.v}</span></div></article>`}
 $('empty').insertAdjacentHTML('beforebegin',POSTS.map(postHTML).join(''));
 function filterPosts(cat,el){curTab=cat;fromSearch=false;document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));el.classList.add('on');$('detail').style.display='none';$('search').style.display='none';$('posts').style.display='block';applyFilter()}
-function applyFilter(){let shown=0;document.querySelectorAll('#posts .post').forEach(p=>{let ok=curTab==='전체'||(curTab==='좋아요'?liked.has(+p.dataset.i):p.dataset.cat.includes(curTab));p.style.display=ok?'block':'none';if(ok)shown++});$('empty').style.display=shown?'none':'block'}
+function applyFilter(){let shown=0;document.querySelectorAll('#posts .post').forEach(p=>{let ok=curTab==='전체'||(curTab==='좋아요'?liked.has(+p.dataset.i):curTab==='인기'?likeCount[+p.dataset.i]>=10:p.dataset.cat.includes(curTab));p.style.display=ok?'block':'none';if(ok)shown++});$('empty').style.display=shown?'none':'block'}
 function heartHTML(i){let on=liked.has(i);return `<button class="heart${on?' liked':''}" data-heart="${i}" onclick="toggleLike(event,${i})" aria-label="좋아요"><span class="hi">${on?'♥':'♡'}</span><span class="hn">${likeCount[i]}</span></button>`}
 function toggleLike(e,i){e.stopPropagation();if(liked.has(i)){liked.delete(i);likeCount[i]--}else{liked.add(i);likeCount[i]++}document.querySelectorAll(`[data-heart="${i}"]`).forEach(b=>{b.classList.toggle('liked',liked.has(i));b.querySelector('.hi').textContent=liked.has(i)?'♥':'♡';b.querySelector('.hn').textContent=likeCount[i]});applyFilter()}
 function postEl(i){return document.querySelector(`#posts .post[data-i="${i}"]`)}
@@ -450,7 +451,7 @@ function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];un
    사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
 const ALBUMS=[
  {n:'동물',d:'photos/animal/',f:['20180112_152049.jpg','20180922_110017_mh1589037294290.jpg','20190328_015720.jpg']},
- {n:'음식',d:'photos/food/',f:['20261009_145639.jpg','20251022_134706.jpg','20250715_202122.jpg','20241221_171326.jpg','20240404_132735.jpg]},
+ {n:'음식',d:'photos/food/',f:['20261009_145639.jpg','20251022_134706.jpg','20250715_202122.jpg','20241221_171326.jpg','20240404_132735.jpg']},
  {n:'포토',d:'photos/photo/',f:['wmdaudtkwl.png','20241221_182204.jpg','IMG_20261123_161629_353.jpg','20260823_180334.jpg']},
  {n:'풍경',d:'photos/scenery/',f:['SNOW_20210929_015121_088.jpg','SNOW_20210929_020042_917.jpg','sdsdsdsd.jpg','20200925_160021_065.jpg','20181102_111429.jpg','20240601_173724_601.jpg']}
 ];
@@ -460,7 +461,7 @@ function renderGallery(){
  if(gAlbum===null){
   A.style.display='grid';g.style.display='none';$('gTitle').textContent='사진';$('gCount').textContent='앨범 '+ALBUMS.length+'개';$('gEmpty').style.display=ALBUMS.length?'none':'block';
   ALBUMS.forEach(function(al,k){let b=document.createElement('button');b.className='alb';b.setAttribute('aria-label',al.n+' 앨범 열기');
-   let cv=document.createElement('div');cv.className='cv';if(al.f.length){let im=document.createElement('img');im.loading='lazy';im.alt='';im.src=al.d+al.f[0];im.onerror=function(){im.style.display='none'};cv.appendChild(im)}
+   let cv=document.createElement('div');cv.className='cv';
    let t=document.createElement('b');t.textContent=al.n;let s=document.createElement('small');s.textContent='사진 '+al.f.length+'장';
    b.appendChild(cv);b.appendChild(t);b.appendChild(s);b.onclick=function(){gAlbum=k;renderGallery();let bd=A.parentNode;bd.scrollTop=0};A.appendChild(b)});
  }else{
@@ -481,7 +482,7 @@ const icon=n=>`<svg viewBox="0 0 24 24"><use href="#g-${n}"/></svg>`;
 function renderMusic(){let t=tracks[cur],ic=icon(playing?'pause':'play');
  $('curArt').textContent=t.e;$('curT').textContent=t.t;$('curA').textContent=t.a;
  $('wArt').textContent=t.e;$('wSong').textContent=t.t;$('wArtist').textContent=t.a;
- $('mainPlay').innerHTML=ic;$('wPlay').innerHTML=ic;drawTime();$('island').classList.toggle('playing',playing);
+ $('mainPlay').innerHTML=ic;$('wPlay').innerHTML=ic;drawTime();$('island').classList.toggle('playing',playing);$('wLbl').textContent=playing?'지금 재생 중':'일시정지';
  let l=$('tracklist');l.innerHTML='';tracks.forEach((x,i)=>{let d=document.createElement('div');d.className='track'+(i===cur?' cur':'');d.onclick=()=>pickTrack(i);d.innerHTML='<div class="miniart"></div><div><b></b><small></small></div><button aria-label="유튜브에서 열기">•••</button>';d.querySelector('.miniart').textContent=x.e;d.querySelector('b').textContent=x.t;d.querySelector('small').textContent=x.a;d.querySelector('button').onclick=e=>openYT(e,i);l.appendChild(d)})}
 function togglePlay(){playing=!playing;renderMusic()}
 function pickTrack(i){cur=i;pos=0;playing=true;renderMusic()}
