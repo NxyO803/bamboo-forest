@@ -192,6 +192,9 @@ svg{display:block}
 .credit span.bounce{animation:cbounce .5s cubic-bezier(.3,1.5,.5,1)}
 .credit span.shake{animation:cshake .6s ease-out}
 .credit span.big{animation:cbig .8s cubic-bezier(.3,1.5,.5,1)}
+.credit span.spin{animation:cspin .95s ease-in-out}
+@keyframes cspin{0%{transform:none}45%{transform:translateY(calc(var(--h,60px)*-1)) rotate(200deg) scale(1.12)}75%{transform:translateY(3px) rotate(330deg) scale(.96)}100%{transform:rotate(360deg)}}
+.bubble.rew,.time.rew{opacity:0;transform:scale(.9);transition:opacity .22s,transform .22s}
 @keyframes cbounce{0%{transform:none}30%{transform:translateY(calc(var(--h,14px)*-1)) scale(1.08)}65%{transform:translateY(2px) scale(.97)}100%{transform:none}}
 @keyframes cshake{0%{transform:none}20%{transform:translateY(calc(var(--h,40px)*-1)) rotate(-7deg)}40%{transform:translateY(2px) rotate(6deg)}60%{transform:translateY(calc(var(--h,40px)*-.5)) rotate(-5deg)}80%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
 @keyframes cbig{0%{transform:none}25%{transform:translateY(calc(var(--h,70px)*-1)) scale(1.18) rotate(-4deg)}50%{transform:translateY(3px) scale(.95) rotate(3deg)}75%{transform:translateY(calc(var(--h,70px)*-.3)) scale(1.05)}100%{transform:none}}
@@ -517,7 +520,7 @@ function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];un
   if(unkDelivered<UNK.length)setTimeout(nextUnk,1800);if(unkDelivered===UNK_BASE)setTimeout(lateUnk,10000);if(unkDelivered===UNK_BASE+1)setTimeout(lateUnk2,10000)},Math.min(1600,600+m.length*45))}
 
 /* 이스터에그: made by 문구를 5번 터치하면 모르는 번호가 '노태하 선배'로 저장되고 문자가 옴 (방문하는 동안만 유지) */
-let unkName=UNK_NUM,eeDone=false,eeTaps=0,eeRead=false;
+let unkName=UNK_NUM,eeDone=false,eeTaps=0,eeRead=false,eeMark=null;
 const EE_NAME='노태하 선배',EE_ICON='노';
 const EE_ASK=['자기','나 뭐라고 저장했어?'];
 const EE_A=['ㅎ','선배는 맞지','근데 남친이 선배로 저장돼 있다가 누가 보면 의심한다?','됐고, 휴대폰 다 둘러 본 거지?','그럼 이제 나랑 대화하러 와'];
@@ -525,33 +528,40 @@ const EE_B=['자기 연기 늘었네?','아 근데 그렇게 저장해놓은 건
 const EE_SENT={'태하 선배':'태하 선배님이요','남자친구':'남자친구..요'};
 const EE_TOAST=['이게 뭐지?','움직였어?','왠지 또 메시지가 올 것 같아.','어?','태하 선배?'];
 const EE_HINT='아직 메시지가 다 안 온 것 같은데?';
-const EE_H=[18,30,24,46,70],EE_X=[0,46,-52,-52,0],EE_K=['bounce','bounce','bounce','shake','big'];
-function eeBounce(kind,h){let b=$('creditBtn');b.classList.remove('bounce','shake','big');b.style.setProperty('--h',Math.round(h)+'px');void b.offsetWidth;b.classList.add(kind)}
+const EE_H=[18,30,38,66,86],EE_X=[0,46,46,46,0],EE_K=['bounce','bounce','bounce','spin','big'];
+const EE_AFTER=['이제 그만 눌러도 돼 😅','더 눌러도 아무 일 없어.','태하 선배가 기다리고 있어.','메시지부터 확인해 볼까?'];
+let eeAfterI=0;
+function eeBounce(kind,h){let b=$('creditBtn');b.classList.remove('bounce','shake','big','spin');b.style.setProperty('--h',Math.round(h)+'px');void b.offsetWidth;b.classList.add(kind)}
 function eeReady(){return unkDelivered>=UNK_BASE+2&&eeRead}
 function eeTap(){
- if(eeDone){eeBounce('bounce',16+Math.random()*20);return}
+ if(eeDone){eeBounce('bounce',16+Math.random()*20);toast(EE_AFTER[eeAfterI++%EE_AFTER.length]);return}
  if(!eeReady()){eeBounce('bounce',16+Math.random()*20);toast(EE_HINT);return}
  let k=eeTaps++;$('creditBtn').style.left=EE_X[k]+'px';eeBounce(EE_K[k],EE_H[k]);toast(EE_TOAST[k]);
  if(k===EE_TOAST.length-1){buzz();eeTrigger()}}
 function eeTrigger(){eeDone=true;unkName=EE_NAME;
  ['unkNameL','unkNameH'].forEach(function(id){$(id).textContent=unkName});
  ['unkAvL','unkAvH'].forEach(function(id){let a=$(id);a.classList.remove('g');a.textContent=EE_ICON});
- setTimeout(function(){let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));
-  eeSay(EE_ASK,function(){$('replyPop').classList.add('show');toBottom()})},1200)}
+ let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));
+ eeSay(EE_ASK,function(){eeMark=$('typingU').previousElementSibling;$('replyPop').classList.add('show');toBottom()},true)}
 function eeWait(fn){if(unkTyping)setTimeout(function(){eeWait(fn)},300);else fn()}
-function eeSay(lines,done){eeWait(function(){let i=0;
+function eeSay(lines,done,instant){eeWait(function(){let i=0;
  function typeFor(ms,cb){unkTyping=true;syncTyping();setTimeout(function(){unkTyping=false;syncTyping();cb()},ms)}
  function put(m){let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));$('prevU').textContent=m;
   if(current==='unk')syncTyping();else{unkBadge++;renderBadge();showBanner(m,unkName,'unk')}toBottom()}
  function step(){if(i>=lines.length){if(done)done();return}
   let m=lines[i++];
+  if(instant&&i===1){put(m);setTimeout(step,350);return}
   if(m==='@stutter'){typeFor(1300,function(){setTimeout(step,900)});return}
   typeFor(Math.min(1600,600+m.length*45),function(){put(m);setTimeout(step,350)})}
  step()})}
 function eePick(t){$('replyPop').classList.remove('show');
  let s=EE_SENT[t]||t,el=document.createElement('div');el.className='bubble me in';el.textContent=s;$('unkList').insertBefore(el,$('typingU'));$('prevU').textContent=s;toBottom();
  setTimeout(function(){eeSay(t==='남자친구'?EE_B:EE_A,function(){$('replyBack').classList.add('show')})},700)}
-function eeAgain(){$('replyBack').classList.remove('show');$('replyPop').classList.add('show');toBottom()}
+function eeAgain(){$('replyBack').classList.remove('show');
+ let end=$('typingU'),n=eeMark?eeMark.nextElementSibling:null,rm=[];
+ while(n&&n!==end){rm.push(n);n=n.nextElementSibling}
+ rm.forEach(function(x){x.classList.add('rew')});
+ setTimeout(function(){rm.forEach(function(x){x.remove()});$('prevU').textContent=EE_ASK[EE_ASK.length-1];$('replyPop').classList.add('show');toBottom()},rm.length?240:0)}
 
 /* gallery : 앨범(폴더)별로 사진 보기 — 앨범 순서는 가나다 순
    사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
