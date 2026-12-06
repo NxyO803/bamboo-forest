@@ -121,6 +121,7 @@ svg{display:block}
 .banner.on{transform:none;opacity:1;pointer-events:auto}
 .toast{position:absolute;z-index:40;left:34px;right:34px;bottom:150px;padding:13px 16px;border-radius:22px;background:rgba(250,250,252,.88);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 10px 30px rgba(30,45,70,.22);color:#1f2633;font-size:14.5px;font-weight:600;text-align:center;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.9,.25,1.05)}
 .toast.on{opacity:1;transform:none}
+.toast.up{bottom:262px}
 .banner .nt{flex:1;min-width:0}.banner .nrow{display:flex;justify-content:space-between;font-size:12px;color:#5d6a7d}.banner .nrow b{font-size:15px;color:#1f2633}.banner p{margin:2px 0 0;font-size:15px;color:#3b4658;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
@@ -382,7 +383,7 @@ function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,1100)}
 const seen={msg:false,p0:false,p1:false};
 function renderTodo(){let n=0;['td-p0','td-p1','td-fin'].forEach(function(id){let el=$(id);if(seen.msg&&el.classList.contains('hid')){el.classList.remove('hid');el.classList.add('rev')}});[['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/3';$('credit').classList.toggle('show',!!seen.msg);checkAllDone()}
-let toastT;function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+let toastT;function toast(m,up){let t=$('toast');t.classList.toggle('up',!!up);t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
 function openScreen(id,force){if(locked)return;if(id!=='messages'&&id!=='home'){if(!seen.msg){toast('채이한테 온 메시지부터 확인해 볼까? 💬');return}if((id==='music'||id==='gallery')&&!(seen.p0&&seen.p1)){toast('대나무 숲 게시판 먼저 확인하자.');return}}if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner();if(unkDelivered>=UNK_BASE+2)eeRead=true}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
@@ -528,15 +529,15 @@ const EE_B=['자기 연기 늘었네?','아 근데 그렇게 저장해놓은 건
 const EE_SENT={'태하 선배':'태하 선배님이요','남자친구':'남자친구..요'};
 const EE_TOAST=['이게 뭐지?','움직였어?','왠지 또 메시지가 올 것 같아.','어?','태하 선배?'];
 const EE_HINT='아직 메시지가 다 안 온 것 같은데?';
-const EE_H=[18,30,38,66,86],EE_X=[0,46,46,46,0],EE_K=['bounce','bounce','bounce','spin','big'];
-const EE_AFTER=['이제 그만 눌러도 돼 😅','더 눌러도 아무 일 없어.','태하 선배가 기다리고 있어.','메시지부터 확인해 볼까?'];
+const EE_H=[18,30,24,46,84],EE_X=[0,46,-52,0,0],EE_K=['bounce','bounce','bounce','bounce','spin'];
+const EE_AFTER=['이제 그만 눌러도 돼 😅','더 눌러도 아무 일 없어.','태하 선배가 기다리고 있어.'];
 let eeAfterI=0;
 function eeBounce(kind,h){let b=$('creditBtn');b.classList.remove('bounce','shake','big','spin');b.style.setProperty('--h',Math.round(h)+'px');void b.offsetWidth;b.classList.add(kind)}
 function eeReady(){return unkDelivered>=UNK_BASE+2&&eeRead}
 function eeTap(){
- if(eeDone){eeBounce('bounce',16+Math.random()*20);toast(EE_AFTER[eeAfterI++%EE_AFTER.length]);return}
- if(!eeReady()){eeBounce('bounce',16+Math.random()*20);toast(EE_HINT);return}
- let k=eeTaps++;$('creditBtn').style.left=EE_X[k]+'px';eeBounce(EE_K[k],EE_H[k]);toast(EE_TOAST[k]);
+ if(eeDone){eeBounce('bounce',16+Math.random()*20);toast(EE_AFTER[eeAfterI++%EE_AFTER.length],true);return}
+ if(!eeReady()){eeBounce('bounce',16+Math.random()*20);toast(EE_HINT,true);return}
+ let k=eeTaps++;$('creditBtn').style.left=EE_X[k]+'px';eeBounce(EE_K[k],EE_H[k]);toast(EE_TOAST[k],true);
  if(k===EE_TOAST.length-1){buzz();eeTrigger()}}
 function eeTrigger(){eeDone=true;unkName=EE_NAME;
  ['unkNameL','unkNameH'].forEach(function(id){$(id).textContent=unkName});
