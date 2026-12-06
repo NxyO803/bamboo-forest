@@ -533,7 +533,7 @@ const EE_H=[18,30,24,62,92],EE_X=[0,46,-52,0,0],EE_K=['bounce','bounce','bounce'
 const EE_AFTER=['이제 그만 눌러도 돼 😅','더 눌러도 아무 일 없어.','태하 선배가 기다리고 있어.'];
 let eeAfterI=0,eeGap=0,eeLateI=0;
 const EE_GAP=3; /* '태하 선배가 기다리고 있어.' 이후 이 횟수만큼 눌린 뒤부터 아래 문구 시작 */
-const EE_LATE=['이걸 또 눌러?','아무것도 없다고 했는데!','꽤나 장난꾸러기구나, 당신.','언제까지 누를 거야?','또?','음.','무슨 말을 할까.','갤러리 봤어?','그거 다 내가 찍은 거다?','빅뱅 콘서트도 다녀왔어.','아, 지디 팸미팅도!','헤헿. 1n년 만에 직접 봤다구.','빅뱅 '기립' 많관부♥︎','빅뱅 돌고래밥 🐉☀️🐯'];
+const EE_LATE=['이걸 또 눌러?','아무것도 없다고 했는데!','꽤나 장난꾸러기구나, 당신.','언제까지 누를 거야?','또?','음.','무슨 말을 할까.','갤러리 봤어?','그거 다 내가 찍은 거다?','빅뱅 콘서트도 다녀왔어.','아, 지디 팸미팅도!','헤헿. 1n년 만에 직접 봤다구.','빅뱅 기립 많관부♥︎','빅뱅 돌고래밥 🐉☀️🐯'];
 function eeBounce(kind,h){let b=$('creditBtn');b.classList.remove('bounce','shake','big','spin');b.style.setProperty('--h',Math.round(h)+'px');void b.offsetWidth;b.classList.add(kind)}
 function eeReady(){return unkDelivered>=UNK_BASE+2&&eeRead}
 function eeTap(){
