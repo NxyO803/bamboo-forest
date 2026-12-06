@@ -9,5 +9,8 @@
   },
   "kv_namespaces": [
     { "binding": "VISITORS", "id": "f60274658c7f40e6a0af08d587dd6914" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "visitors", "database_id": "여기에-복사한-ID" }
   ]
 }
