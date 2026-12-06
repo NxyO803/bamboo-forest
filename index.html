@@ -301,7 +301,7 @@ svg{display:block}
  <section class="app-screen" id="unk">
   <div class="mhead"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div class="mid"><div class="avatar g" id="unkAvH"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="nm" id="unkNameH">010-XXXX-0803</div></div></div>
   <div class="body" id="unkBody"><div class="chatlist" id="unkList"><div class="bubble them typing" id="typingU"><i></i><i></i><i></i></div></div></div>
-  <div class="replypop" id="replyPop"><button onclick="eePick('태하선배')">태하선배</button><button onclick="eePick('남자친구')">남자친구</button></div>
+  <div class="replypop" id="replyPop"><button onclick="eePick('태하 선배')">태하선배</button><button onclick="eePick('남자친구')">남자친구</button></div>
   <button class="replyback" id="replyBack" aria-label="다시 답장하기" onclick="eeAgain()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
   <div class="mfoot"><div class="plus">+</div><div class="inp">메시지</div></div>
  </section>
@@ -527,13 +527,13 @@ const EE_ASK=['자기','나 뭐라고 저장했어?'];
 const EE_A=['ㅎ','선배는 맞지','근데 남친이 선배로 저장돼 있다가 누가 보면 의심한다?','됐고 휴대폰 다 둘러 본 거지?','그럼 이제 나랑 대화하러 와'];
 const EE_B=['자기 연기 늘었네?','아 근데 그렇게 저장해놓은 건','@stutter','아니다 됐다 ㅋㅋ','휴대폰 다 둘러 본 거지?','뭘 본다고 이렇게 안 오는 거야','기다리다가 잠들겠어','이제 정말로 나랑 대화하러 와','얼른'];
 const EE_SENT={'태하 선배':'태하 선배님이요','남자친구':'남자친구..요'};
-const EE_TOAST=['뭐야..?','지금..움직..였어?','왠지 메시지가 또 올 것 같아.','어?','태하 선배?'];
+const EE_TOAST=['뭐야?','움직..였어?','왠지 또 메시지가 올 것 같아.','어?','태하 선배?'];
 const EE_HINT='아직 메시지가 다 안 온 것 같은데?';
 const EE_H=[18,30,24,62,92],EE_X=[0,46,-52,0,0],EE_K=['bounce','bounce','bounce','bounce','spin'];
 const EE_AFTER=['이제 그만 눌러도 돼 😅','더 눌러도 아무 일 없어.','태하 선배가 기다리고 있어.'];
 let eeAfterI=0,eeGap=0,eeLateI=0;
 const EE_GAP=3; /* '태하 선배가 기다리고 있어.' 이후 이 횟수만큼 눌린 뒤부터 아래 문구 시작 */
-const EE_LATE=['이걸 또 눌러?','아무것도 없다고 했는데!','꽤나 장난꾸러기구나, 당신?','언제까지 누를 거야?','또..?','음.','무슨 말을 할까.','갤러리 봤어?','그거 내가 다 찍은 거다?','빅뱅 콘서트도 다녀왔어.','아, 지디 팸미팅도!','헤헿. 18년 만에 직접 봤다구.','빅뱅 기립 많관부♥︎'];
+const EE_LATE=['이걸 또 눌러?','아무것도 없다고 했는데!','꽤나 장난꾸러기구나, 당신.','언제까지 누를 거야?','또?','음.','무슨 말을 할까.','갤러리 봤어?','그거 내가 다 찍은 거다?','빅뱅 콘서트도 다녀왔어.','아, 지디 팸미팅도!','헤헿. 18년 만에 직접 봤다구.','빅뱅 기립 많관부♥︎'];
 function eeBounce(kind,h){let b=$('creditBtn');b.classList.remove('bounce','shake','big','spin');b.style.setProperty('--h',Math.round(h)+'px');void b.offsetWidth;b.classList.add(kind)}
 function eeReady(){return unkDelivered>=UNK_BASE+2&&eeRead}
 function eeTap(){
