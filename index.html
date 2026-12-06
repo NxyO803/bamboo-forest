@@ -245,10 +245,9 @@ svg{display:block}
     <div class="wctl"><button class="wsk" aria-label="이전 곡" onclick="event.stopPropagation();wStep(-1)"><svg viewBox="0 0 24 24"><use href="#g-prev"/></svg></button><button class="wplay" id="wPlay" aria-label="재생/일시정지" onclick="event.stopPropagation();togglePlay()"></button><button class="wsk" aria-label="다음 곡" onclick="event.stopPropagation();wStep(1)"><svg viewBox="0 0 24 24"><use href="#g-next"/></svg></button></div>
    </div>
    <div class="wd nt">
-    <div class="nhead"><b>메모</b><span id="ntCnt">0/4</span></div>
+    <div class="nhead"><b>메모</b><span id="ntCnt">0/3</span></div>
     <div class="ntitle">오늘 할 일</div>
     <ul class="todo">
-     <li id="td-msg" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>메시지 확인</span></li>
      <li id="td-p0" class="hid" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>대나무숲 게시글에서 내 얘기 찾기</span></li>
      <li id="td-p1" class="hid" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>본관 계단 게시글 찾기</span></li>
      <li id="td-fin" class="hid" role="checkbox" aria-checked="false" aria-disabled="true"><i class="cb"></i><span>설채이 가만 안 둬😡 (매점 쏘게 하기)</span></li>
@@ -364,9 +363,9 @@ fit();addEventListener('resize',fit);
 function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home'&&!viewerOpen)}
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,1100)}
 const seen={msg:false,p0:false,p1:false};
-function renderTodo(){let n=0;['td-p0','td-p1','td-fin'].forEach(function(id){let el=$(id);if(seen.msg&&el.classList.contains('hid')){el.classList.remove('hid');el.classList.add('rev')}});[['msg','td-msg'],['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/4';checkAllDone()}
+function renderTodo(){let n=0;['td-p0','td-p1','td-fin'].forEach(function(id){let el=$(id);if(seen.msg&&el.classList.contains('hid')){el.classList.remove('hid');el.classList.add('rev')}});[['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/3';checkAllDone()}
 let toastT;function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
-function openScreen(id,force){if(locked)return;if(!seen.msg&&id!=='messages'&&id!=='home'){toast('오늘 할 일부터 먼저 확인해 주세요 📝');return}if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
+function openScreen(id,force){if(locked)return;if(id!=='messages'&&id!=='home'){if(!seen.msg){toast('채이한테 온 메시지부터 확인해 볼까? 💬');return}if((id==='music'||id==='gallery')&&!(seen.p0&&seen.p1)){toast('오늘 할 일부터 먼저 끝내 볼까? 📝');return}}if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
 function goBack(){if(current==='gallery'&&gAlbum!==null){gAlbum=null;renderGallery();return}if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
