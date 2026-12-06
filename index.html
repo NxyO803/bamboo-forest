@@ -294,8 +294,6 @@ svg{display:block}
   <div class="body">
   <div class="panel">
    <div class="visitor-count" aria-label="방문자 통계">
-    <span class="vc-item">TODAY <b id="visitorToday">—</b></span>
-    <i class="vc-dot" aria-hidden="true"></i>
     <span class="vc-item">TOTAL <b id="visitorTotal">—</b></span>
    </div>
    <div class="tabs" id="tabs"><button class="tab on" onclick="filterPosts('전체',this)">전체</button><button class="tab" onclick="filterPosts('인기',this)">인기</button><button class="tab" onclick="filterPosts('자유',this)">자유</button><button class="tab" onclick="filterPosts('연애',this)">연애</button><button class="tab" onclick="filterPosts('좋아요',this)">좋아요</button></div>
@@ -424,10 +422,9 @@ function loadVisitorCount(){
  fetch(VISITOR_API,{method:'GET',cache:'no-store',credentials:'same-origin'})
   .then(function(res){if(!res.ok)throw new Error('visitor api');return res.json()})
   .then(function(data){
-   if(typeof data.today==='number')$('visitorToday').textContent=data.today.toLocaleString('ko-KR');
    if(typeof data.total==='number')$('visitorTotal').textContent=data.total.toLocaleString('ko-KR');
   })
-  .catch(function(){ $('visitorToday').textContent='—'; $('visitorTotal').textContent='—'; });
+  .catch(function(){ $('visitorTotal').textContent='—'; });
 }
 loadVisitorCount();
 
