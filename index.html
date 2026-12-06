@@ -108,6 +108,10 @@ svg{display:block}
 .typing i{width:8px;height:8px;border-radius:50%;background:#9aa1b0;animation:tdot 1.1s infinite}.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
 @keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 .bubble.in{animation:bin .3s ease-out;transform-origin:left bottom}
+.bubble.me{align-self:flex-end;background:#3f78c4;color:#fff}.bubble.me.in{transform-origin:right bottom}
+.replypop{display:none;gap:8px;justify-content:flex-start;padding:6px 16px 4px}.replypop.show{display:flex;animation:bin .3s ease-out}
+.replyback{position:absolute;right:16px;bottom:92px;width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #3f78c4;color:#3f78c4;display:none;place-items:center;box-shadow:0 2px 8px rgba(40,55,85,.18);z-index:3}.replyback.show{display:grid;animation:bin .3s ease-out}.replyback svg{width:20px;height:20px}
+.replypop button{padding:9px 16px;border-radius:20px;background:#fff;border:1.5px solid #3f78c4;color:#3f78c4;font-size:15px;font-weight:700}
 @keyframes bin{from{opacity:0;transform:scale(.86) translateY(6px)}to{opacity:1;transform:none}}
 .bubble.lc{padding:0;overflow:hidden;width:236px;max-width:78%;cursor:pointer}
 .lcimg{height:112px;background:linear-gradient(135deg,#a8e3c0,#4fb487);display:grid;place-items:center}
@@ -181,7 +185,16 @@ svg{display:block}
 .wd.mu .wbar span{display:block;height:100%;width:0;background:#5f7ba3;border-radius:4px}
 .wd.mu .wctl{position:absolute;right:16px;top:36px;display:flex;align-items:center;gap:3px}.wd.mu .wctl .wplay{position:static}.wd.mu .wsk{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}.wd.mu .wsk svg{width:16px;height:16px}.wd.mu .song,.wd.mu .artist{padding-right:128px}
 .home{touch-action:pan-y}
-.credit{position:absolute;left:0;right:0;bottom:134px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.7px;color:rgba(70,85,110,.5);pointer-events:none;user-select:none}
+.credit{position:absolute;left:0;right:0;bottom:134px;text-align:center;pointer-events:none;user-select:none;opacity:0;transition:opacity .6s ease}
+.credit.show{opacity:1}
+.credit span{display:inline-block;padding:6px 15px;border:1.5px solid rgba(70,85,110,.55);border-radius:999px;background:rgba(255,255,255,.38);font-size:11px;font-weight:800;letter-spacing:.7px;color:#46556d;cursor:pointer;position:relative;left:0;transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+.credit.show span{pointer-events:auto}
+.credit span.bounce{animation:cbounce .5s cubic-bezier(.3,1.5,.5,1)}
+.credit span.shake{animation:cshake .6s ease-out}
+.credit span.big{animation:cbig .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cbounce{0%{transform:none}30%{transform:translateY(calc(var(--h,14px)*-1)) scale(1.08)}65%{transform:translateY(2px) scale(.97)}100%{transform:none}}
+@keyframes cshake{0%{transform:none}20%{transform:translateY(calc(var(--h,40px)*-1)) rotate(-7deg)}40%{transform:translateY(2px) rotate(6deg)}60%{transform:translateY(calc(var(--h,40px)*-.5)) rotate(-5deg)}80%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
+@keyframes cbig{0%{transform:none}25%{transform:translateY(calc(var(--h,70px)*-1)) scale(1.18) rotate(-4deg)}50%{transform:translateY(3px) scale(.95) rotate(3deg)}75%{transform:translateY(calc(var(--h,70px)*-.3)) scale(1.05)}100%{transform:none}}
 .wspin{display:inline-block;animation:wspin 8s linear infinite;animation-play-state:paused}.wd.mu.playing .wspin{animation-play-state:running}@keyframes wspin{to{transform:rotate(360deg)}}
 .body.music-body{padding-left:8px;padding-right:8px}
 .vtrack{position:absolute;inset:0;display:flex;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -235,7 +248,7 @@ svg{display:block}
 
  <!-- HOME -->
  <section class="home" id="home">
-  <div class="credit">made by @NxyO803</div>
+  <div class="credit" id="credit"><span id="creditBtn" role="button" onclick="eeTap()">made by @NxyO803</span></div>
   <div class="widgets">
    <div class="wd mu playing" id="wMu" onclick="openScreen('music')">
     <div class="wl" id="wLbl">지금 재생 중</div>
@@ -278,12 +291,14 @@ svg{display:block}
   <div class="nav"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div><h2>메시지</h2></div></div>
   <div class="body"><div class="panel" style="padding:4px 16px">
    <div class="mrow" onclick="openScreen('messages',true)"><div class="avatar sm">채</div><div class="mt"><b>채이</b><span id="prevC"></span></div><i class="udot" id="cdot"></i></div>
-   <div class="mrow" onclick="openScreen('unk')"><div class="avatar sm g"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="mt"><b>010-XXXX-0803</b><span id="prevU"></span></div><i class="udot" id="udot"></i></div>
+   <div class="mrow" onclick="openScreen('unk')"><div class="avatar sm g" id="unkAvL"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="mt"><b id="unkNameL">010-XXXX-0803</b><span id="prevU"></span></div><i class="udot" id="udot"></i></div>
   </div></div>
  </section>
  <section class="app-screen" id="unk">
-  <div class="mhead"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div class="mid"><div class="avatar g"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="nm">010-XXXX-0803</div></div></div>
+  <div class="mhead"><button class="back" onclick="goBack()" aria-label="뒤로"><svg viewBox="0 0 11 18"><use href="#g-chev"/></svg></button><div class="mid"><div class="avatar g" id="unkAvH"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7z"/></svg></div><div class="nm" id="unkNameH">010-XXXX-0803</div></div></div>
   <div class="body" id="unkBody"><div class="chatlist" id="unkList"><div class="bubble them typing" id="typingU"><i></i><i></i><i></i></div></div></div>
+  <div class="replypop" id="replyPop"><button onclick="eePick('태하 선배')">태하 선배</button><button onclick="eePick('남자친구')">남자친구</button></div>
+  <button class="replyback" id="replyBack" aria-label="다시 답장하기" onclick="eeAgain()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
   <div class="mfoot"><div class="plus">+</div><div class="inp">메시지</div></div>
  </section>
 
@@ -363,9 +378,9 @@ fit();addEventListener('resize',fit);
 function setUI(){phone.classList.toggle('on-lock',locked);phone.classList.toggle('ui-dark',!locked&&current!=='home'&&!viewerOpen)}
 function unlock(via){if(!locked)return;locked=false;$('lock').classList.add('gone');$('home').classList.add('on');phone.classList.add('unlocked');setUI();if(!via)setTimeout(startDelivery,1100)}
 const seen={msg:false,p0:false,p1:false};
-function renderTodo(){let n=0;['td-p0','td-p1','td-fin'].forEach(function(id){let el=$(id);if(seen.msg&&el.classList.contains('hid')){el.classList.remove('hid');el.classList.add('rev')}});[['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/3';checkAllDone()}
+function renderTodo(){let n=0;['td-p0','td-p1','td-fin'].forEach(function(id){let el=$(id);if(seen.msg&&el.classList.contains('hid')){el.classList.remove('hid');el.classList.add('rev')}});[['p0','td-p0'],['p1','td-p1']].forEach(function(x){let on=seen[x[0]],el=$(x[1]);el.classList.toggle('done',on);el.setAttribute('aria-checked',on?'true':'false');if(on)n++});$('ntCnt').textContent=n+'/3';$('credit').classList.toggle('show',!!seen.msg);checkAllDone()}
 let toastT;function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
-function openScreen(id,force){if(locked)return;if(id!=='messages'&&id!=='home'){if(!seen.msg){toast('채이한테 온 메시지부터 확인해 볼까? 💬');return}if((id==='music'||id==='gallery')&&!(seen.p0&&seen.p1)){toast('오늘 할 일부터 먼저 끝내 볼까? 📝');return}}if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner()}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
+function openScreen(id,force){if(locked)return;if(id!=='messages'&&id!=='home'){if(!seen.msg){toast('채이한테 온 메시지부터 확인해 볼까? 💬');return}if((id==='music'||id==='gallery')&&!(seen.p0&&seen.p1)){toast('대나무 숲 게시판 먼저 확인하자.');return}}if(viewerOpen){viewerOpen=false;$('viewer').classList.remove('open')}if(id==='messages'&&unkStarted&&!force)id='msglist';if(id==='gallery')startDelivery();if(id==='messages'){chatUnread=0;renderBadge();if(delivered>=MSGS.length)seen.msg=true;startDelivery();hideBanner()}if(id==='unk'){unkBadge=0;renderBadge();hideBanner();if(unkDelivered>=UNK_BASE+2)eeRead=true}APPS.forEach(a=>$(a).classList.toggle('open',a===id));current=APPS.includes(id)?id:'home';setUI();syncTyping();if(id==='messages'||id==='unk'){setTimeout(toBottom,120);setTimeout(toBottom,480)}}
 function resetBoard(){closeSearch();$('detail').style.display='none';$('posts').style.display='block';$('tabs').style.display='flex';curTab='전체';document.querySelectorAll('#tabs .tab').forEach(function(x,i){x.classList.toggle('on',i===0)});applyFilter()}
 function goHome(){gAlbum=null;renderGallery();if(current==='board')setTimeout(resetBoard,400);openScreen('home');setTimeout(renderTodo,550)}
 function goBack(){if(current==='gallery'&&gAlbum!==null){gAlbum=null;renderGallery();return}if((current==='messages'&&unkStarted)||current==='unk'){openScreen('msglist');return}goHome()}
@@ -494,12 +509,49 @@ function checkAllDone(){if(!todoDone&&seen.msg&&seen.p0&&seen.p1){todoDone=true;
 let chatUnread=1;
 function renderBadge(){let n=unkBadge+chatUnread,b=$('badge');b.textContent=n;b.style.display=n?'grid':'none';$('udot').style.display=unkBadge?'block':'none';$('cdot').style.display=chatUnread?'block':'none'}
 function startUnknown(){if(unkStarted)return;unkStarted=true;let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));setTimeout(nextUnk,900)}
-function lateUnk(){if(UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참는다?!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
-function lateUnk2(){if(UNK.length>UNK_BASE+1)return;UNK.push('켁... ㅋ켁..');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
+function lateUnk(){if(eeDone||UNK.length>UNK_BASE)return;UNK.push('올 때까지 숨 참는다?!');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
+function lateUnk2(){if(eeDone||UNK.length>UNK_BASE+1)return;UNK.push('켁... ㅋ켁..');let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));nextUnk()}
 function nextUnk(){if(unkDelivered>=UNK.length)return;let m=UNK[unkDelivered];unkTyping=true;syncTyping();
- setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;
-  if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,UNK_NUM,'unk')}
+ setTimeout(function(){unkTyping=false;let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));unkDelivered++;$('prevU').textContent=m;if(current==='unk'&&unkDelivered>=UNK_BASE+2)eeRead=true;
+  if(current==='unk'){syncTyping()}else{unkBadge++;renderBadge();showBanner(m,unkName,'unk')}
   if(unkDelivered<UNK.length)setTimeout(nextUnk,1800);if(unkDelivered===UNK_BASE)setTimeout(lateUnk,10000);if(unkDelivered===UNK_BASE+1)setTimeout(lateUnk2,10000)},Math.min(1600,600+m.length*45))}
+
+/* 이스터에그: made by 문구를 5번 터치하면 모르는 번호가 '노태하 선배'로 저장되고 문자가 옴 (방문하는 동안만 유지) */
+let unkName=UNK_NUM,eeDone=false,eeTaps=0,eeRead=false;
+const EE_NAME='노태하 선배',EE_ICON='노';
+const EE_ASK=['자기','나 뭐라고 저장했어?'];
+const EE_A=['ㅎ','선배는 맞지','근데 남친이 선배로 저장돼 있다가 누가 보면 의심한다?','됐고, 휴대폰 다 둘러 본 거지?','그럼 이제 나랑 대화하러 와'];
+const EE_B=['자기 연기 늘었네?','아 근데 그렇게 저장해놓은 건','@stutter','아니다 됐다 ㅋㅋ','휴대폰 다 둘러 본 거지?','뭘 본다고 이렇게 안 오는 거야','기다리다가 잠들겠어','이제 정말로 나랑 대화하러 와','얼른'];
+const EE_SENT={'태하 선배':'태하 선배님이요','남자친구':'남자친구..요'};
+const EE_TOAST=['이게 뭐지?','움직였어?','왠지 또 메시지가 올 것 같아.','어?','태하 선배?'];
+const EE_HINT='아직 메시지가 다 안 온 것 같은데?';
+const EE_H=[18,30,24,46,70],EE_X=[0,46,-52,-52,0],EE_K=['bounce','bounce','bounce','shake','big'];
+function eeBounce(kind,h){let b=$('creditBtn');b.classList.remove('bounce','shake','big');b.style.setProperty('--h',Math.round(h)+'px');void b.offsetWidth;b.classList.add(kind)}
+function eeReady(){return unkDelivered>=UNK_BASE+2&&eeRead}
+function eeTap(){
+ if(eeDone){eeBounce('bounce',16+Math.random()*20);return}
+ if(!eeReady()){eeBounce('bounce',16+Math.random()*20);toast(EE_HINT);return}
+ let k=eeTaps++;$('creditBtn').style.left=EE_X[k]+'px';eeBounce(EE_K[k],EE_H[k]);toast(EE_TOAST[k]);
+ if(k===EE_TOAST.length-1){buzz();eeTrigger()}}
+function eeTrigger(){eeDone=true;unkName=EE_NAME;
+ ['unkNameL','unkNameH'].forEach(function(id){$(id).textContent=unkName});
+ ['unkAvL','unkAvH'].forEach(function(id){let a=$(id);a.classList.remove('g');a.textContent=EE_ICON});
+ setTimeout(function(){let t=document.createElement('div');t.className='time';t.textContent=nowLabel();$('unkList').insertBefore(t,$('typingU'));
+  eeSay(EE_ASK,function(){$('replyPop').classList.add('show');toBottom()})},1200)}
+function eeWait(fn){if(unkTyping)setTimeout(function(){eeWait(fn)},300);else fn()}
+function eeSay(lines,done){eeWait(function(){let i=0;
+ function typeFor(ms,cb){unkTyping=true;syncTyping();setTimeout(function(){unkTyping=false;syncTyping();cb()},ms)}
+ function put(m){let el=document.createElement('div');el.className='bubble them in';el.textContent=m;$('unkList').insertBefore(el,$('typingU'));$('prevU').textContent=m;
+  if(current==='unk')syncTyping();else{unkBadge++;renderBadge();showBanner(m,unkName,'unk')}toBottom()}
+ function step(){if(i>=lines.length){if(done)done();return}
+  let m=lines[i++];
+  if(m==='@stutter'){typeFor(1300,function(){setTimeout(step,900)});return}
+  typeFor(Math.min(1600,600+m.length*45),function(){put(m);setTimeout(step,350)})}
+ step()})}
+function eePick(t){$('replyPop').classList.remove('show');
+ let s=EE_SENT[t]||t,el=document.createElement('div');el.className='bubble me in';el.textContent=s;$('unkList').insertBefore(el,$('typingU'));$('prevU').textContent=s;toBottom();
+ setTimeout(function(){eeSay(t==='남자친구'?EE_B:EE_A,function(){$('replyBack').classList.add('show')})},700)}
+function eeAgain(){$('replyBack').classList.remove('show');$('replyPop').classList.add('show');toBottom()}
 
 /* gallery : 앨범(폴더)별로 사진 보기 — 앨범 순서는 가나다 순
    사진 추가 방법: 저장소의 photos/폴더/ 안에 사진을 올린 뒤, 아래 f 목록에 파일명을 적어요. */
